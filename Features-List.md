@@ -1,0 +1,18 @@
+# 1 Hosting on Heroku
+* Hosted on a live link that never sleeps
+
+# 2. New account creation, login, and guest/demo login
+* Users can sign up, sign in, log out
+* Users can use a demo login to try the site
+* Users can't use certain features without logging in (adding trees, adding to forest)
+
+# 3. Trees
+* Users can add trees
+* Users can rate already created trees (difficulty, enjoyment, viewFromTop)
+* Users can mark trees as "climbed" or "will climb"
+
+# 4. Forest
+* Forests are auto populated with "climbed" trees
+
+# 5. Highest Climber
+* Users are ranked based on how many trees they have climbed and how difficult the trees are.
