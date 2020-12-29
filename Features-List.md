@@ -4,7 +4,7 @@
 # 2. New account creation, login, and guest/demo login
 * Users can sign up, sign in, log out
 * Users can use a demo login to try the site
-* Users can't use certain features without logging in (adding trees, adding to forest)
+* Users can't use certain features without logging in (adding trees, rating trees, marking trees, having a forest)
 
 # 3. Trees
 * Users can add trees
@@ -12,7 +12,7 @@
 * Users can mark trees as "climbed" or "will climb"
 
 # 4. Forest
-* Forests are auto populated with "climbed" trees
+* Forests are auto populated with two sections: "climbed" trees and "will climb" trees
 
 # 5. Highest Climber
 * Users are ranked based on how many trees they have climbed and how difficult the trees are.
