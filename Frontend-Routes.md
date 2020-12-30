@@ -3,36 +3,30 @@ User-facing routes
 ## /login
 Log In Page
 
-API Routes Used
-POST /api/session
+**API Routes Used**
+* POST /api/login
 
 ## /signup
 Sign Up page
 
-API Routes Used
-POST /api/users
+**API Routes Used**
+* POST /api/register
 
 ## /home
 Authentication required to access
 
-Navigation bar, list of chirps, chirp creation form, chirp edit form, chirp delete button, chirp like/unlike button
+Navigation bar, trees, tree creation form, tree review and mark buttons (extra: tree edit form, tree delete button)
 
-API Routes Used
-GET /api/chirps
-POST /api/chirps
-POST /api/chirps/:id/likes
-DELETE /api/chirps/:id/likes
-PUT /api/chirps/:id
-DELETE /api/chirps/:id
+**API Routes Used**
+* GET /api/trees
+* POST /api/trees/create
+* POST /api/trees/:treeId/mark
 
-## /chirps/:id
+## /user
 Authentication required to access
 
-Navigation bar, details for specified chirp, chirp edit form, chirp delete button, chirp like/unlike button
+Navigation bar, forest, tree fav/unfav button
 
-API Routes Used
-GET /api/chirps
-POST /api/chirps/:id/likes
-DELETE /api/chirps/:id/likes
-PUT /api/chirps/:id
-DELETE /api/chirps/:id
+**API Routes Used**
+* GET /api/user
+* POST /api/user/:forestId/fav
