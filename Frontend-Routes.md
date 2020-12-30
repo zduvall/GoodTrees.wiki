@@ -26,6 +26,11 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * GET /api/trees/new
 * GET /api/trees/:id
 
+**Stretch API Routes**
+* GET /api/trees/:id/edit -- show form to edit tree
+* POST /api/trees/:id -- edit tree
+* POST /api/trees/:id/delete -- delete tree 
+
 ## `/users/:id`
 Authentication required to access
 
