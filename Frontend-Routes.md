@@ -42,4 +42,5 @@ Navigation bar, forest, tree mark button
 
 **HTML Route Used**
 * GET `/user/:id` -- _show user page with their forest_
+* GET `/user/:id/logout` -- _logout user and redirect to login page_
 * POST `/api/tree/:id/forestConnections/new` -- _mark tree, creates a ForestConnection_
