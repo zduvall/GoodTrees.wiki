@@ -12,6 +12,7 @@
 
 # 4. Forest
 * Forests are auto populated with two sections: "climbed" trees and "will climb" trees
+* Stretch goal: Users can mark trees as favorites
 
 # 5. Reviews
 * Users can review already created trees with a description and rate it in three categories:
@@ -21,4 +22,5 @@
 
 # 6. Climb Status
 * Users will be scored based on how many trees they have climbed and how difficult those trees are
+* Stretch goal: Users will get badges based on their climb score (sloth, squirrel, spider monkey...etc.)
 * Stretch goal: Users are ranked based on how many trees they have climbed and how difficult those trees are
