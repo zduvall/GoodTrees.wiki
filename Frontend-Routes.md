@@ -29,3 +29,12 @@ If viewing own user profile: tree mark button, tree fav/unfav button
 
 **API Routes Used**
 * GET /api/user..
+
+## /trees/:id
+Authentication required to access
+
+Navigation bar, details for specified tree, mark tree button (add to forest as climbed or want to climb)
+
+**API Routes Used**
+GET /api/trees
+
