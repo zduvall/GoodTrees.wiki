@@ -1,9 +1,9 @@
 Schema for PostgresQL using Sequelize ORM
 
-# Users
+## Users
 
-# Trees
+## Trees
 
-# Forest (Person - Tree join table)
+## Forest (Person - Tree join table)
 
-# Reviews
+## Reviews
