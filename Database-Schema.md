@@ -6,7 +6,7 @@ Schema for PostgresQL using Sequelize ORM
 * username VARCHAR(50) #required unique
 * hashedPassword VARCHAR(64) #required
 * email VARCHAR(40) #required unique
-* climberScore int #defaults zero
+* climberScore int #default 0
 
 ## Trees 
 * id SERIAL PK
