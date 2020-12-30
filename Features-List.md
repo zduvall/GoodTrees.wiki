@@ -4,7 +4,8 @@
 # 2. New account creation, login, and guest/demo login
 * Users can sign up, sign in, log out
 * Users can use a demo login to try the site
-* Users can't use certain features without logging in (adding trees, rating trees, marking trees, having a forest)
+* Users can't use certain features without logging in 
+  * Creating trees, rating trees, marking trees, having a forest
 
 # 3. Trees
 * Users can create trees
