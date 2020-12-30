@@ -20,7 +20,7 @@ Navigation bar, trees, tree creation form, tree review and mark buttons (extra: 
 **API Routes Used**
 * GET /api/trees...
 
-## /user
+## /users/:id
 Authentication required to access
 
 Navigation bar, forest
