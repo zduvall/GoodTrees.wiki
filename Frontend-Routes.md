@@ -1,11 +1,17 @@
 User-facing routes
 
 ## `/login`
-Log In Page
+Login Page
 
 **Routes Used**
 * GET `/login` -- _show form to login_
 * POST `/login` -- _login user_
+
+## `/logout`
+Logout Page
+
+**Route Used**
+* GET `/logout` -- _logout user_
 
 ## `/signup`
 Sign Up page
@@ -26,6 +32,7 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * POST `/trees` -- _create tree_
 * GET `/trees/:id` -- _show specified tree_
 * POST `/api/forestConnection` -- _mark tree, creates a ForestConnection_
+* PUT/PATCH `/api/forestConnection` -- _update ForestConnection_
 
 **Stretch Route**
 * GET `/trees/:id/edit` -- _show form to edit tree_
@@ -36,9 +43,11 @@ Authentication required to access
 Navigation bar, forest, tree mark button
 * Stretch: when viewing own user page, show tree fav/unfav button
 
-**Route Used**
-* GET `/user/:id` -- _show user page with their forest_
-* GET `/user/:id/logout` -- _logout user and redirect to login page_
-* POST `/forestConnections/new` -- _mark tree, creates a ForestConnection_
+**Routes Used**
+* GET `/users` -- _show all users_
+* GET `/users/:id` -- _show user page with their forest_
+* POST `/api/forestConnection` -- _mark tree, creates a ForestConnection_
+* PUT/PATCH `/api/forestConnection` -- _update ForestConnection_
+
 
 
