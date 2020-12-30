@@ -4,7 +4,7 @@ This example will be based off of GoodReads.
 
 GoodTrees, a GoodReads clone, is a social media application that allows users to publicly share trees and keep track of which ones they have climbed and want to climb.
 
-# Feature List(https://drive.google.com/uc?export=view&id=1gyRzIhSXCRNXQ8Z7Q_rEbZ9C5bOa6kbc)
+# [Feature List](https://github.com/zduvall/GoodTrees/wiki/MVP-Feature-List)
 List of features needed for the minimum viable product, MVP
 
 # User Stories and Acceptance Criteria
