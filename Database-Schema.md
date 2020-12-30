@@ -1,5 +1,6 @@
 Schema for PostgresQL using Sequelize ORM
 
+![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1gyRzIhSXCRNXQ8Z7Q_rEbZ9C5bOa6kbc)
 ## Users
 * id SERIAL PK
 * username VARCHAR(50) #required unique
@@ -32,5 +33,3 @@ Schema for PostgresQL using Sequelize ORM
 * funFactor VARCHAR(20) #boring, okay, enjoyable, amazing
 * viewFromTop VARCHAR(20) #dull, good, great, beautiful
 * reviewer int FK >- User.id #required
-
-![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1gyRzIhSXCRNXQ8Z7Q_rEbZ9C5bOa6kbc)
