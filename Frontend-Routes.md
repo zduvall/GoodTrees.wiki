@@ -25,14 +25,10 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * GET `/trees/new` -- _show form to create tree_
 * POST `/trees` -- _create tree_
 * GET `/trees/:id` -- _show specified tree_
-* POST `/forestConnections/new` -- _mark tree, creates a ForestConnection_
+* POST `/api/forestConnection` -- _mark tree, creates a ForestConnection_
 
-**Stretch HTML Route**
+**Stretch Route**
 * GET `/trees/:id/edit` -- _show form to edit tree_
-
-**Stretch API Routes**
-* PUT/PATCH `/api/trees/:id` -- _edit tree_
-* DELETE `/api/trees/:id` -- _delete tree _
 
 ## `/users/:id`
 Authentication required to access
