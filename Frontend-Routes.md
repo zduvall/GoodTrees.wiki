@@ -21,10 +21,10 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * extra: tree edit form, tree delete button
 
 **API Routes Used**
-* GET /api/trees
-* POST /api/trees
-* GET /api/trees/new
-* GET /api/trees/:id
+* GET /api/trees -- show all trees
+* GET /api/trees/new -- show form to create tree
+* POST /api/trees -- create tree
+* GET /api/trees/:id -- show specified tree
 
 **Stretch API Routes**
 * GET /api/trees/:id/edit -- show form to edit tree
