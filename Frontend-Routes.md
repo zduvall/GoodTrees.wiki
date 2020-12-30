@@ -18,7 +18,7 @@ Sign Up page
 Authentication required to access
 
 Navigation bar, list trees, details for specified tree, review tree, mark tree (add to forest as climbed or want to climb)
-* extra: tree edit form, tree delete button
+* Stretch: Tree edit form, tree delete button
 
 **API Routes Used**
 * GET `/trees` -- show all trees
