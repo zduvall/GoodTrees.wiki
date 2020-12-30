@@ -15,10 +15,10 @@
 
 # 5. Reviews
 * Users can review already created trees with a description and rate it in three categories:
-  * difficulty - easy, medium, hard, danger seeker
-  * funFactor - boring, enjoyable, amazing
-  * viewFromTop - dull, okay, great, beautiful
+  * Difficulty - easy, medium, hard, danger seeker
+  * Fun Factor - boring, okay, enjoyable, amazing
+  * View From Top - dull, good, great, beautiful
 
 # 6. Climb Status
 * Users will be scored based on how many trees they have climbed and how difficult those trees are
-* Stretch goal: Users are ranked based on how many trees they have climbed and how difficult the trees are.
+* Stretch goal: Users are ranked based on how many trees they have climbed and how difficult those trees are
