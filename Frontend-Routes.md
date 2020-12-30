@@ -4,15 +4,15 @@ User-facing routes
 Log In Page
 
 **HTML Routes Used**
-* GET `/login`
-* POST `/login`
+* GET `/login` -- _show form to login_
+* POST `/login` -- _login user_
 
 ## `/signup`
 Sign Up page
 
 **HTML Routes Used**
-* GET `/register`
-* POST `/register`
+* GET `/register` -- _show form to create user_
+* POST `/register` -- _create user and login user_
 
 ## `/trees/:id`
 Authentication required to access
@@ -21,27 +21,25 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * Stretch: Tree edit form, tree delete button
 
 **HTML Routes Used**
-* GET `/trees` -- show all trees
-* GET `/trees/new` -- show form to create tree
-* POST `/trees` -- create tree
-* GET `/trees/:id` -- show specified tree
+* GET `/trees` -- _show all trees_
+* GET `/trees/new` -- _show form to create tree_
+* POST `/trees` -- _create tree_
+* GET `/trees/:id` -- _show specified tree_
+* POST `/api/tree/:id/forestConnections/new` -- _mark tree, creates a ForestConnection_
 
 **Stretch HTML Route**
-* GET `/trees/:id/edit` -- show form to edit tree
+* GET `/trees/:id/edit` -- _show form to edit tree_
 
 **Stretch API Routes**
-* PUT/PATCH `/api/trees/:id` -- edit tree
-* DELETE `/api/trees/:id/delete` -- delete tree 
+* PUT/PATCH `/api/trees/:id` -- _edit tree_
+* DELETE `/api/trees/:id/delete` -- _delete tree _
 
 ## `/users/:id`
 Authentication required to access
 
-Navigation bar, forest
-
-If viewing own user profile: tree mark button, tree fav/unfav button
+Navigation bar, forest, tree mark button
+* Stretch: when viewing own user page, show tree fav/unfav button
 
 **HTML Route Used**
-* GET `/user/:id`
-
-**API Route Used**
-* PUT/PATCH '/api/forestConnections/:id
+* GET `/user/:id` -- _show user page with their forest_
+* POST `/api/tree/:id/forestConnections/new` -- _mark tree, creates a ForestConnection_
