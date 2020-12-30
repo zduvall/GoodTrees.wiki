@@ -25,7 +25,9 @@ Navigation bar, trees, tree creation form, tree review and mark buttons (extra: 
 ## /user
 Authentication required to access
 
-Navigation bar, forest, tree fav/unfav button
+Navigation bar, forest
+
+If viewing own user profile: tree mark button, tree fav/unfav button
 
 **API Routes Used**
 * GET /api/user
