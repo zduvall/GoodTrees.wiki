@@ -21,7 +21,7 @@ Schema for PostgresQL using Sequelize ORM
 ## ForestConnection (Person >-< Tree join table)
 * id SERIAL PK
 * climbStatus VARCHAR(20) #climbed, wantToClimb
-* favStatus BOOLEAN #default false, (front-end checkbox available after in forest)
+* favStatus BOOLEAN #default false, (front-end checkbox available after tree in forest)
 * userId int FK >- User.id #required
 * treeId int FK >- Tree.id #required
 
