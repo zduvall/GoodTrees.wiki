@@ -1,26 +1,32 @@
 User-facing routes
 
-## /login
+## `/login`
 Log In Page
 
 **API Routes Used**
-* POST /api/login...
+* GET /api/login
+* POST /api/login
 
-## /signup
+## `/signup`
 Sign Up page
 
 **API Routes Used**
-* POST /api/register...
+* GET /api/register
+* POST /api/register
 
-## /home
+## `/trees/:id`
 Authentication required to access
 
-Navigation bar, trees, tree creation form, tree review and mark buttons (extra: tree edit form, tree delete button)
+Navigation bar, list trees, details for specified tree, review tree, mark tree (add to forest as climbed or want to climb)
+* extra: tree edit form, tree delete button
 
 **API Routes Used**
-* GET /api/trees...
+GET /api/trees
+POST /api/trees
+GET /api/trees/new
+GET /api/trees/:id
 
-## /users/:id
+## `/users/:id`
 Authentication required to access
 
 Navigation bar, forest
@@ -28,13 +34,4 @@ Navigation bar, forest
 If viewing own user profile: tree mark button, tree fav/unfav button
 
 **API Routes Used**
-* GET /api/user..
-
-## /trees/:id
-Authentication required to access
-
-Navigation bar, details for specified tree, mark tree button (add to forest as climbed or want to climb)
-
-**API Routes Used**
-GET /api/trees
-
+* GET /api/user/:id
