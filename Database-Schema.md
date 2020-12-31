@@ -34,7 +34,7 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `Tree` `belongsTo` `models.User`
 * Sequelize `Tree` `hasMany` `models.Review`
 * Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'`
-* Validation on location makes sure text is formatted as a coordinate
+* Coordinates is a stretch goal
 
 ### Other details
 * `avgDifficulty` frontend representations: easy, medium, hard, danger
