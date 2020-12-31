@@ -48,7 +48,7 @@ Schema for PostgresQL using Sequelize ORM
 |:--------------:|:--------------:|:--------------------------------:|
 | id             | int            | not null, primary key            |
 | climbStatus    | boolean        | not null                         |
-| favStatus      | boolean        | not null                         |
+| favStatus      | boolean        | not null, defaults false         |
 | userId         | int            | not null, references Users table |
 | treeId         | int            | not null, references Trees table |
 | createdAt      | datetime       | not null                         |
