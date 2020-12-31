@@ -68,13 +68,38 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 Then I will be redirected to the `/login route`
 
 # Logout
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
 
 # Create Tree
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
 
-# Add Tree to Forest
-as climbed or want to climb
+# View Trees
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
 
-#
+# View Users
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
 
+# Mark tree as "climbed" or "want to climb"
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
+
+# Mark a tree as favorite
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
+
+# Review a tree
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
 
 # Add future sections here...
