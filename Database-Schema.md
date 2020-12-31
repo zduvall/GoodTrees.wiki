@@ -24,6 +24,7 @@ Schema for PostgresQL using Sequelize ORM
 | id             | int            | not null, primary key              |
 | name           | string         | not null, unique, 50 chars or less |
 | location       | text           | not null, unique                   |
+| coordinates    | geography      | unique                             |
 | description    | text           | not null                           |
 | addedBy        | int            | not null, references Users table   |
 | createdAt      | datetime       | not null                           |
@@ -33,6 +34,7 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `Tree` `belongsTo` `models.User`
 * Sequelize `Tree` `hasMany` `models.Review`
 * Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'`
+* Validation on location makes sure text is formatted as a coordinate
 
 ### Other details
 * `avgDifficulty` frontend representations: easy, medium, hard, danger
