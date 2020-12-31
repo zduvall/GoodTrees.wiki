@@ -14,7 +14,9 @@ Schema for PostgresQL using Sequelize ORM
 | updatedAt      | datetime       | not null                           |
 
 ### Model Associations:
-* Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnect` join table
+* Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnect` join table, `otherKey: 'treeId'`, `foreignKey: 'userId'`
+* Sequelize `User` `hasMany` `models.Review`
+* Sequelize `User` `hasMany` `models.Tree`
 
 ## Trees 
 | Attribute Name | Attribute Type |             Constraints            |
@@ -23,18 +25,25 @@ Schema for PostgresQL using Sequelize ORM
 | name           | string         | not null, unique, 50 chars or less |
 | location       | text           | not null, unique                   |
 | description    | text           | not null                           |
-| addedBy        | int            | not null, references Users table   |
-| avgDifficulty  | int            | default empty, 1 - 4               |
-| avgFunFactor   | int            | default empty, 1 - 4               |
+| addedBy        | numeric(3,2)   | not null, references Users table   |
+| avgDifficulty  | numeric(3,2)   | default empty, 1 - 4               |
+| avgFunFactor   | numeric(3,2)   | default empty, 1 - 4               |
 | avgViewFromTop | int            | default empty, 1 - 4               |
 | createdAt      | datetime       | not null                           |
 | updatedAt      | datetime       | not null                           |
 
 ### Model Associations:
 * Sequelize `Tree` `belongsTo` `models.User`
-* Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table
+* Sequelize `Tree` `hasMany` `models.Review`
+* Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'`
 
-## ForestConnection 
+### Other details
+* `avgDifficulty` frontend representations: easy, medium, hard, danger
+* `avgFunFactor` frontend representations: boring, okay, enjoyable, amazing
+* `avgViewFromTop` frontend representations: dull, good, great, mesmerizing
+
+
+## ForestConnections 
 
 | Attribute Name | Attribute Type |            Constraints           |
 |:--------------:|:--------------:|:--------------------------------:|
@@ -47,17 +56,27 @@ Schema for PostgresQL using Sequelize ORM
 | updatedAt      | datetime       | not null                         |
 
 ### Model Associations
-* This is the `User` - `Tree` join table, associations are taken care of in `Tree` and `User` associations
+* This is the `User` - `Tree` join table, associations are taken care of in those associations
 
 ### Other details
 * `climbStatus` frontend representations: `true` = "climbed", `false` = "want to climb"
-* Stretch goal `favStatus` is available to toggle after a tree is in your forest, frontend representations: `true` = "favorite", false = "no indication"
+* Stretch goal: `favStatus` is available to toggle after a tree is in your forest
+  * Frontend representations: `true` = "favorite", false = "no indication"
 
 ## Reviews
-* id SERIAL PK
-* reviewText text
-* treeId int FK >- Tree.id
-* difficulty int #1-4, easy, medium, hard, danger seeker
-* funFactor int #1-4,boring, okay, enjoyable, amazing
-* viewFromTop int #1-4,dull, good, great, beautiful
-* reviewer int FK >- User.id #required
+
+| Attribute Name | Attribute Type |            Constraints           |
+|:--------------:|:--------------:|:--------------------------------:|
+| id             | int            | not null, primary key            |
+| reviewText     | text           |                                  |
+| treeId         | int            | not null, references Trees table |
+| reviewer       | int            | not null, references Users table |
+| difficulty     | int            | default empty, 1 - 4             |
+| funFactor      | int            | default empty, 1 - 4             |
+| viewFromTop    | int            | default empty, 1 - 4             |
+| createdAt      | datetime       | not null                         |
+| updatedAt      | datetime       | not null                         |
+
+### Model Associations:
+* Sequelize `Review` `belongsTo` `models.User`
+* Sequelize `Review` `belongsTo` `models.Tree`
