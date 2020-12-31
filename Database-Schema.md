@@ -80,3 +80,8 @@ Schema for PostgresQL using Sequelize ORM
 ### Model Associations:
 * Sequelize `Review` `belongsTo` `models.User`
 * Sequelize `Review` `belongsTo` `models.Tree`
+
+### Other details
+* `difficulty` frontend representations in form dropdown: easy, medium, hard, danger
+* `funFactor` frontend representations in form dropdown: boring, okay, enjoyable, amazing
+* `viewFromTop` frontend representations in form dropdown: dull, good, great, mesmerizing
