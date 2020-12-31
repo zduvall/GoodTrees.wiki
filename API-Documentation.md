@@ -5,8 +5,8 @@ API routes are not user-facing and should only be used by developers.
 # ForestConnection
 Endpoints for the ForestConnection resource:
 
-* POST `/api/forestConnections` -- _create forest connection_
-* PUT/PATCH `/api/forestConnections/:id` -- _update forest connection_
+* [Create ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#create-forestconnection): POST `/api/forestConnections`
+* [Update ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#update-forestconnection): PUT/PATCH `/api/forestConnections/:id`
 
 ## Create ForestConnection
 Creates a new ForestConnection with a status of "climbed" or "want to climb"
