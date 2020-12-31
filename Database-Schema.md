@@ -1,6 +1,7 @@
 Schema for PostgresQL using Sequelize ORM
 
-![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1gyRzIhSXCRNXQ8Z7Q_rEbZ9C5bOa6kbc)
+![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1s3g24gcrqGrKbNAWYUlCMjqRDCV-LpLw)
+
 ## Users
 * id SERIAL PK
 * username VARCHAR(50) #required unique
@@ -20,8 +21,8 @@ Schema for PostgresQL using Sequelize ORM
 
 ## ForestConnection (Person >-< Tree join table)
 * id SERIAL PK
-* climbStatus VARCHAR(20) #climbed, wantToClimb
-* favStatus BOOLEAN #default false, (front-end checkbox available after tree in forest)
+* climbStatus BOOLEAN #climbed, wantToClimb
+* favStatus BOOLEAN #default false, (front-end checkbox available after in forest)
 * userId int FK >- User.id #required
 * treeId int FK >- Tree.id #required
 
@@ -29,7 +30,7 @@ Schema for PostgresQL using Sequelize ORM
 * id SERIAL PK
 * reviewText text
 * treeId int FK >- Tree.id
-* difficulty VARCHAR(20) #easy, medium, hard, danger seeker
-* funFactor VARCHAR(20) #boring, okay, enjoyable, amazing
-* viewFromTop VARCHAR(20) #dull, good, great, beautiful
+* difficulty int #1-4, easy, medium, hard, danger seeker
+* funFactor int #1-4,boring, okay, enjoyable, amazing
+* viewFromTop int #1-4,dull, good, great, beautiful
 * reviewer int FK >- User.id #required
