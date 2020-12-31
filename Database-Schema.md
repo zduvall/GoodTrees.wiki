@@ -25,10 +25,10 @@ Schema for PostgresQL using Sequelize ORM
 | name           | string         | not null, unique, 50 chars or less |
 | location       | text           | not null, unique                   |
 | description    | text           | not null                           |
-| addedBy        | numeric(3,2)   | not null, references Users table   |
+| addedBy        | int            | not null, references Users table   |
 | avgDifficulty  | numeric(3,2)   | default empty, 1 - 4               |
 | avgFunFactor   | numeric(3,2)   | default empty, 1 - 4               |
-| avgViewFromTop | int            | default empty, 1 - 4               |
+| avgViewFromTop | numeric(3,2)   | default empty, 1 - 4               |
 | createdAt      | datetime       | not null                           |
 | updatedAt      | datetime       | not null                           |
 
