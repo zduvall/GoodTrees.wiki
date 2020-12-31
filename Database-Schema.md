@@ -1,6 +1,6 @@
 Schema for PostgresQL using Sequelize ORM
 
-![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=16Xu1xUt9TudwrmZG2NPgdCeos7cDBODz)
+![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1--Qbuq41QenYyLUOolnViIF-ruteaVCc)
 
 ## Users
 
