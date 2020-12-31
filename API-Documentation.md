@@ -16,6 +16,9 @@ Creates a new ForestConnection with a status of "climbed" or "want to climb"
 | treeId      | int     | id of tree in new ForestConnection    | required, FK points to Tree.id |
 | climbStatus | boolean | true - climbed, false - want to climb | required                       |
 
+### Returns
+Returns the created ForestConnection object if successful, and returns an error otherwise.
+
 ## Update ForestConnection
 Update a ForestConnection to toggle status of "climbed" or "want to climb"
 |  Parameter  |   Type  |              Description              |              Notes             |
@@ -23,3 +26,7 @@ Update a ForestConnection to toggle status of "climbed" or "want to climb"
 | userId      | int     | id of user creating ForestConnection  | required, FK points to User.id |
 | treeId      | int     | id of tree in new ForestConnection    | required, FK points to Tree.id |
 | climbStatus | boolean | true - climbed, false - want to climb | required                       |
+
+### Returns
+Returns the updated ForestConnection object if successful, and returns an error otherwise.
+
