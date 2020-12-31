@@ -14,7 +14,7 @@ Schema for PostgresQL using Sequelize ORM
 | updatedAt      | datetime       | not null                           |
 
 ### Model Associations:
-* Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnect` join table, `otherKey: 'treeId'`, `foreignKey: 'userId'`
+* Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnection` join table, `otherKey: 'treeId'`, `foreignKey: 'userId'`
 * Sequelize `User` `hasMany` `models.Review`
 * Sequelize `User` `hasMany` `models.Tree`
 
