@@ -10,6 +10,7 @@
 # 3. Trees
 * Users can create trees
 * Users can mark trees as "climbed" or "will climb"
+* Stretch: Users can view all trees they have reviewed
 
 # 4. Forest
 * Forests are auto populated with two sections: "climbed" trees and "will climb" trees
