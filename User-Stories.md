@@ -67,4 +67,14 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
   * **When** I try to navigate to the homepage at the `/ route`
 Then I will be redirected to the `/login route`
 
+# Logout
+
+# Create Tree
+
+# Add Tree to Forest
+as climbed or want to climb
+
+#
+
+
 # Add future sections here...
