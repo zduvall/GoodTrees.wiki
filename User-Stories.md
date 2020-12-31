@@ -36,3 +36,5 @@ As an unauthorized user, I want to be able to login to the website via a form, s
 6. **Given** that I am a logged-out user
    * **When** I try to navigate to the homepage at the `/` route
    * **Then** I will be redirected to the `/login` route
+
+# Add future sections here...
