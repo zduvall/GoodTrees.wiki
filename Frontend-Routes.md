@@ -49,5 +49,12 @@ Navigation bar, forest, tree mark button
 * POST `/api/forestConnection` -- _mark tree, creates a ForestConnection_
 * PUT/PATCH `/api/forestConnection` -- _update ForestConnection_
 
+## `/reviews/:id`
+Authentication required to access
 
+Navigation bar, form to review a tree
+
+**Routes Used**
+* GET `/reviews/:id` -- _show review form_
+* POST `/reviews/:id` -- _create review_
 
