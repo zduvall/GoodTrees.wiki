@@ -9,6 +9,7 @@
 
 # 3. Trees
 * Users can view all trees (discover)
+* Users can view specific trees
 * Users can create trees
 * Users can mark trees as "climbed" or "will climb"
 * Stretch: Users can view all trees they have reviewed
