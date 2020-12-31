@@ -26,9 +26,6 @@ Schema for PostgresQL using Sequelize ORM
 | location       | text           | not null, unique                   |
 | description    | text           | not null                           |
 | addedBy        | int            | not null, references Users table   |
-| avgDifficulty  | numeric(3,2)   | default empty, 1 - 4               |
-| avgFunFactor   | numeric(3,2)   | default empty, 1 - 4               |
-| avgViewFromTop | numeric(3,2)   | default empty, 1 - 4               |
 | createdAt      | datetime       | not null                           |
 | updatedAt      | datetime       | not null                           |
 
