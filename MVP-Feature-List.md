@@ -13,7 +13,7 @@
 
 # 4. Forest
 * Forests are auto populated with two sections: "climbed" trees and "will climb" trees
-* Stretch goal: Users can mark trees as favorites
+* Stretch goal: Users can mark trees as favorites, show map of where all trees in user's forest are
 
 # 5. Reviews
 * Users can review already created trees with a description and rate it in three categories:
