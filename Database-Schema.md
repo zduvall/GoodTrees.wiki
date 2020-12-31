@@ -14,9 +14,10 @@ Schema for PostgresQL using Sequelize ORM
 | updatedAt      | datetime       | not null                           |
 
 ### Model Associations:
-* Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnection` join table, `otherKey: 'treeId'`, `foreignKey: 'userId'`
 * Sequelize `User` `hasMany` `models.Review`
 * Sequelize `User` `hasMany` `models.Tree`
+* Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnection` join table, `otherKey: 'treeId'`, `foreignKey: 'userId'` as `climbedTrees`
+* Sequelize `User` `belongsToMany` `models.Tree` through `Review` join table, `otherKey: 'treeId'`, `foreignKey: 'reviewer'` as `reviewedTrees`
 
 ## Trees 
 | Attribute Name | Attribute Type |             Constraints            |
@@ -33,14 +34,14 @@ Schema for PostgresQL using Sequelize ORM
 ### Model Associations:
 * Sequelize `Tree` `belongsTo` `models.User`
 * Sequelize `Tree` `hasMany` `models.Review`
-* Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'`
-* Coordinates is a stretch goal
+* Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'` as `climbedTrees`
+* Sequelize `Tree` `belongsToMany` `models.User` through `Review` join table, `otherKey: 'review'`, `foreignKey: 'treeId'` as `reviewedTrees`
 
 ### Other details
 * `avgDifficulty` frontend representations: easy, medium, hard, danger
 * `avgFunFactor` frontend representations: boring, okay, enjoyable, amazing
 * `avgViewFromTop` frontend representations: dull, good, great, mesmerizing
-
+* Coordinates is a stretch goal
 
 ## ForestConnections 
 
