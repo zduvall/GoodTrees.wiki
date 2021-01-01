@@ -44,7 +44,7 @@ Schema for PostgresQL using Sequelize ORM
 * `avgDifficulty` frontend representations: easy, medium, hard, danger
 * `avgFunFactor` frontend representations: boring, okay, enjoyable, amazing
 * `avgViewFromTop` frontend representations: dull, good, great, mesmerizing
-* Coordinates is a stretch goal
+* `coordinates` is a stretch goal
 
 ## ForestConnections 
 
