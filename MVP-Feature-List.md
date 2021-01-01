@@ -27,5 +27,5 @@
 
 # 6. Climb Status
 * Users will be scored based on how many trees they have climbed and how difficult those trees are
+* Stretch goal: Users are ranked based on how many trees they have climbed and how difficult those trees are (single page showing all users based on ranking)
 * Stretch goal: Users will get badges based on their climb score (sloth, squirrel, spider monkey...etc.)
-* Stretch goal: Users are ranked based on how many trees they have climbed and how difficult those trees are
