@@ -23,8 +23,9 @@ Schema for PostgresQL using Sequelize ORM
 | Attribute Name | Attribute Type |             Constraints            |
 |:--------------:|:--------------:|:----------------------------------:|
 | id             | int            | not null, primary key              |
-| name           | string         | not null, unique, 50 chars or less |
-| location       | text           | not null, unique                   |
+| name           | string         | not null, unique, 30 chars or less |
+| cityState      | string         | not null, unique, 40 chars or less |
+| detlocation    | text           | not null, unique                   |
 | coordinates    | geography      | unique                             |
 | description    | text           | not null                           |
 | addedBy        | int            | not null, references Users table   |
@@ -38,6 +39,8 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `Tree` `belongsToMany` `models.User` through `Review` join table, `otherKey: 'review'`, `foreignKey: 'treeId'` as `reviewedTrees`
 
 ### Other details
+* `cityState` is for the city and/or state the tree is in (or closest city and/or state)
+* `detLocation` is for a detailed description of where it is
 * `avgDifficulty` frontend representations: easy, medium, hard, danger
 * `avgFunFactor` frontend representations: boring, okay, enjoyable, amazing
 * `avgViewFromTop` frontend representations: dull, good, great, mesmerizing
