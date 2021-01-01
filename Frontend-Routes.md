@@ -55,9 +55,6 @@ Navigation bar, forest with list of trees
 
 See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on toggling between "climbed" and "want to climb"
 
-**Stretch API Route Used**
-* POST `/api/forestConnection/' when viewing own user page, show tree fav/unfav button next to trees in forest
-
 ## `/reviews`
 Authentication required to access
 
