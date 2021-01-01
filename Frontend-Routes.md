@@ -28,10 +28,10 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * Stretch: Tree edit form, tree delete button
 
 **Routes Used**
-* GET `/trees` -- _show all trees without details (just name), default ordered by PK (essentially our home page)_
+* GET `/trees` -- _list all trees without details (just name and avg scores), default ordered by PK (essentially our home page)_
 * GET `/trees/new` -- _show form to create tree_
 * POST `/trees` -- _create tree_
-* GET `/trees/:id` -- _show specified tree with details (description, location, avg ratings, reviews...)_
+* GET `/trees/:id` -- _show specified tree with details (description, location, avg ratings, corresponding reviews...)_
 
 **Stretch Route**
 * GET `/trees/:id/edit` -- _show form to edit tree_
@@ -44,22 +44,20 @@ Authentication required to access
 Navigation bar, forest with list of trees
 
 **Routes Used**
-* GET `/users` -- _show all users_
-* GET `/users/:id` -- _show user page with their forest_
+* GET `/users` -- _list all users without details (just userName and climber score), default ordered by PK _
+* GET `/users/:id` -- _show user page with their climber score and forest (all trees marked as "climbed" or "want to climb")_
 
-**API Routes Used**
-* PUT/PATCH `/api/forestConnection/:id` -- _update ForestConnection to toggle between "climbed" or "want to climb"_
-* DELETE `/api/forestConnection/:id` -- _delete ForestConnection, removes tree from forest completely_
+See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on toggling between "climbed" and "want to climb"
 
 **Stretch API Route Used**
 * POST `/api/forestConnection/' when viewing own user page, show tree fav/unfav button next to trees in forest
 
-## `/reviews/:id`
+## `/reviews`
 Authentication required to access
 
 Navigation bar, form to review a tree
 
 **Routes Used**
-* GET `/reviews/:id` -- _show review form_
-* POST `/reviews/:id` -- _create review_
+* GET `/reviews` -- _show review form_
+* POST `/reviews` -- _create review_
 
