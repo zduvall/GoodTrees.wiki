@@ -24,7 +24,7 @@ Schema for PostgresQL using Sequelize ORM
 |:--------------:|:--------------:|:----------------------------------:|
 | id             | int            | not null, primary key              |
 | name           | string         | not null, unique, 30 chars or less |
-| cityState      | string         | not null, unique, 40 chars or less |
+| cityState      | string         | not null, 40 chars or less |
 | detlocation    | text           | not null, unique                   |
 | coordinates    | geography      | unique                             |
 | description    | text           | not null                           |
