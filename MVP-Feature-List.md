@@ -1,8 +1,8 @@
 # 1. Hosting on Heroku
 * Hosted on a live link that never sleeps
 
-# 2. Login, New account creation, Logout
-* Users can sign up, sign in, log out
+# 2. Login, Sign Up, Logout
+* Users can login, sign up, logout
 * Users can't use certain features without logging in 
   * Creating trees, rating trees, marking trees, having a forest
 
