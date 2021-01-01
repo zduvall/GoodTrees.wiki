@@ -7,6 +7,7 @@ Endpoints for the ForestConnection resource:
 
 * [Create ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#create-forestconnection): POST `/api/forestConnections`
 * [Update ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#update-forestconnection): PUT/PATCH `/api/forestConnections/`
+* Stretch: [Delete ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#delete-forestconnection): DELETE `/api/forestConnections/`
 
 ## Create ForestConnection
 Mark tree as "climbed" or "want to climb", creates a ForestConnection between logged in user (userId) and tree they chose (treeId).
@@ -32,3 +33,5 @@ Update a ForestConnection to toggle status of "climbed" or "want to climb" (use 
 ### Returns
 Returns the updated ForestConnection object if successful, and returns an error otherwise.
 
+## Create ForestConnection
+Delete a forest connection to remove that tree from users forest
