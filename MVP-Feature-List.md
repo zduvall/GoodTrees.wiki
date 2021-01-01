@@ -23,6 +23,7 @@
   * Difficulty - easy, medium, hard, danger seeker
   * Fun Factor - boring, okay, enjoyable, amazing
   * View From Top - dull, good, great, beautiful
+* Stretch: Users can view all reviews they have written
 
 # 6. Climb Status
 * Users will be scored based on how many trees they have climbed and how difficult those trees are
