@@ -1,9 +1,8 @@
 # 1. Hosting on Heroku
 * Hosted on a live link that never sleeps
 
-# 2. New account creation, login
+# 2. Login, New account creation, Logout
 * Users can sign up, sign in, log out
-* Users can use a demo login to try the site
 * Users can't use certain features without logging in 
   * Creating trees, rating trees, marking trees, having a forest
 
@@ -12,7 +11,6 @@
 * Users can view specific trees with details
 * Users can create trees
 * Users can mark trees as "climbed" or "will climb"
-* Stretch: Users can view all trees they have reviewed
 
 # 4. Forest
 * Forests are auto populated with two sections: "climbed" trees and "will climb" trees
