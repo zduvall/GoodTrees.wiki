@@ -81,6 +81,22 @@ As a **logged-in user**, I want to **logout via a button on the nav bar**, so th
   * **When** I click the logout button
   * **Then** I will be logged out and redirected to the according url/page 
 
+# View Trees
+As a **Tree Climber** I want to **view a list of trees** so that **I can find new trees that might interest me.**
+
+## Questions
+* How many trees can be viewed at once?
+  * i think it should be dependent on mediascreen size, lets follow the bootstrap convention for @media screen, 16 per page standard for bull screen seems like a good starting point
+* Will there be a search or filter option?
+  * stretch goal!
+* What route should we use?
+  * GET /trees
+
+## Acceptance Criteria
+1.**Given** I am a user 
+* **When** I use the option to view trees
+* **Then** a list of all (or filtered) trees shows up.
+
 # Create Tree
 As a **registered user**, I want to **add new trees to the site**, so that I can **review them and add them to my forest**.
 
@@ -96,7 +112,6 @@ As a **registered user**, I want to **add new trees to the site**, so that I can
 *Is this tree in the user’s forest by default?
   * Yes!
 
-
 ## Acceptance Criteria
 1.**Given** I am a user that’s signed in
   * **When** I fill in the add tree form with valid information
@@ -105,52 +120,29 @@ As a **registered user**, I want to **add new trees to the site**, so that I can
   * **When** I add invalid or missing information to the form and attempt to submit
   * **Then** the form validations fail and return me to the form with an error message.
 
-# View Trees
-As a **Tree Climber** I want to **view a list of trees** so that **I can find new trees that might interest me.**
-
-## Questions
-*How many trees can be viewed at once?
-  * i think it should be dependent on mediascreen size, lets follow the bootstrap convention for @media screen, 16 per page standard for bull screen seems like a good starting point
-*Will there be a search or filter option?
-  * stretch goal!
-*What route should we use?
-  * GET /trees
-
-## Acceptance Criteria
-1.**Given** I am a user 
-* **When** I use the option to view trees
-* **Then** a list of all (or filtered) trees shows up.
-
-# View Users (stretch goal, ordered by highest climber)
-As a... I want to... so that...
-## Questions
-## Acceptance Criteria
-
 # Mark tree as "climbed" or "want to climb"
-As a **logged-in user** I want to be able to click a button so that I an mark a tree as “climbed”
+As a **logged-in user** I want to be able to click a button so that I an mark a tree as “climbed” or "want to climb"
 ## Questions
   * How would the page let the user know a tree has been marked as “climbed”?
-    * By changing the text and color dynamically without refreshing entire page(AJAX)
+    * By disabling and changing the text and color of the corresponding "climbed" or "want to climb" button dynamically without refreshing entire page(AJAX)
   * How would our app handle updating the database and the user’s climberScore?
     * Changing the BOOLEAN value to true for “Climbed!” and false to “Climbed?”
+  * Where will users be able to mark trees?
+    * On the discover page
+  * Will users be able to toggle how trees in their forest are marked?
+    * Yes, the buttons will be available on trees in their forest
+    
 ## Acceptance Criteria
 1. **Given** I am a logged-in user
-* **When** I click the “climbed” button
-* **Then** the **GoodTrees App* will use AJAX to update the “climbed” button by changing the color and the text to “climbed!”
+  * **When** I click the “climbed” button
+  * **Then** the **GoodTrees App* will use AJAX to update the “climbed” button by changing the color and the text to “climbed!”
+2. **When** I click the “climbed” button
+  * **Then** the **GoodTrees App* will use AJAX to update the “climbed” button by changing the color and the text to “climbed!”
 
-# Mark a tree as favorite
-As a **logged-in-user** I want to be able to **favorite** a tree, so that I can I keep a record of my **favorited trees** that I’ve climbed or want to climb in my personal **forest**.
+# View own forest
+As a logged in user, I want to be able to view my own forest so that I can keep track of which trees I have climbed and want to climb.
 ## Questions
-*How would the page let the user know a tree has been “favorited”?
-  *It display the favorited tree, in the forest.
-*How would the app update the database with the “favorited” trees?
- *We will use sequelize to POST and add favorited tree to database.
-*How would the front-end display our “favorited” trees?(maybe stretch goal depending on our implementation of how trees are displayed.)
 ## Acceptance Criteria
-1.**Given** I am a user that’s signed in.
-* **When** I click on add **favorite tree** 
-* **Then** the new tree appears listed.
-
 
 # Review a tree
 As a logged in user, I want to be able to review trees so that I and others can see my reviews.
@@ -179,7 +171,28 @@ As a logged in user, I want to be able to review trees so that I and others can 
 3. **When** I try to fill out the form with valid inputs and press press Enter or press the "Submit" button
    * **Then** I will be redirected to the detailed view of the tree I reviewed `/trees/:id`
 
+# Climb Status
+As a user, I want to know my climb status, so I can be motivated to get out there and climb more trees.
+## Questions
+## Acceptance Criteria
 
+# View all Users (stretch goal, ordered by highest climber)
+As a... I want to... so that...
+## Questions
+## Acceptance Criteria
+
+# Mark a tree as favorite
+As a **logged-in-user** I want to be able to **favorite** a tree, so that I can I keep a record of my **favorited trees** that I’ve climbed or want to climb in my personal **forest**.
+## Questions
+*How would the page let the user know a tree has been “favorited”?
+  *It display the favorited tree, in the forest.
+*How would the app update the database with the “favorited” trees?
+ *We will use sequelize to POST and add favorited tree to database.
+*How would the front-end display our “favorited” trees?(maybe stretch goal depending on our implementation of how trees are displayed.)
+## Acceptance Criteria
+1.**Given** I am a user that’s signed in.
+* **When** I click on add **favorite tree** 
+* **Then** the new tree appears listed.
 
 # Add future sections here...
 
