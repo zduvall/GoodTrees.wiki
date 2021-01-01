@@ -1,4 +1,3 @@
-
 # Login
 As an unauthorized user, I want to be able to login to the website via a form, so that I can access my private information.
 
@@ -42,15 +41,21 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 
 ## Questions
 * Will the user enter a username and an email address to signup?
+  * User will enter a username and email address to signup.
 * Will we confirm their password during signup?
+  * User will confirm the password through a confirm password field.
 * What routes should we use for signup?
+  * /login/signup
 * Where should the user be redirected after signup?
+  * Personal profile page that hopefully will include personal “Forests”
 * Will we allow OAuth authentication via a third party?
+  * Stretch Goal - yes but will be using sessions object in MVP
 * What happens if the user with the username or email already exists?
+  * Use express middleware to send error to a front end error display text field
 * What happens if the user enters the wrong password confirmation?
+  * Use express middleware to send error to a front end error display text field
 
 ## Acceptance Criteria
-
 1. **Given** that I'm a logged-out user and
   * **When** I'm on the `/login` route
   * **Then** there will be a login form with an email and password field and a "Login" button to submit the form.
@@ -68,38 +73,111 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 Then I will be redirected to the `/login route`
 
 # Logout
-As a... I want to... so that...
+As a **logged-in user**, I want to **logout via a button on the nav bar**, so that I can **hide my account information to the rest of the users on this device**.
 ## Questions
+* As a logged out user, what page will I be redirected to?
 ## Acceptance Criteria
-
+1. **Given** that I am a **logged-in user**
+  * **When** I click the logout button
+  * **Then** I will be logged out and redirected to the according url/page 
 # Create Tree
-As a... I want to... so that...
+As a **registered user**, I want to **add new trees to the site**, so that I can **review them and add them to my forest**.
 ## Questions
+* What fields will be required?
+  * name, location, description and user being logging(addedBy)
+*What happens if a tree already exists?
+  * redirect the user to the single tree’s resource display -stretch goal
+*What route will trees be added on?
+  * POST /trees
+*Where will we redirect a user after creating a tree?
+  * yes, to the single tree’s resource display or the profile forest page 
+*Is this tree in the user’s forest by default?
+  * Yes!
+
+
 ## Acceptance Criteria
+1.**Given** I am a user that’s signed in
+* **When** I fill in the add tree form with valid information
+* **Then** the new tree appears listed.
+2.**Given** I am a user that is logged in
+* **When** I add invalid or missing information to the form and attempt to submit
+* **Then** the form validations fail and return me to the form with an error message.
 
 # View Trees
-As a... I want to... so that...
-## Questions
-## Acceptance Criteria
+As a **Tree Climber** I want to **view a list of trees** so that **I can find new trees that might interest me.**
 
-# View Users
+## Questions
+*How many trees can be viewed at once?
+  * i think it should be dependent on mediascreen size, lets follow the bootstrap convention for @media screen, 16 per page standard for bull screen seems like a good starting point
+*Will there be a search or filter option?
+  * stretch goal!
+*What route should we use?
+  * GET /trees
+
+## Acceptance Criteria
+1.**Given** I am a user 
+* **When** I use the option to view trees
+* **Then** a list of all (or filtered) trees shows up.
+
+# View Users (stretch goal, ordered by highest climber)
 As a... I want to... so that...
 ## Questions
 ## Acceptance Criteria
 
 # Mark tree as "climbed" or "want to climb"
-As a... I want to... so that...
+As a **logged-in user** I want to be able to click a button so that I an mark a tree as “climbed”
 ## Questions
+  * How would the page let the user know a tree has been marked as “climbed”?
+    * By changing the text and color dynamically without refreshing entire page(AJAX)
+  * How would our app handle updating the database and the user’s climberScore?
+    * Changing the BOOLEAN value to true for “Climbed!” and false to “Climbed?”
 ## Acceptance Criteria
+1. **Given** I am a logged-in user
+* **When** I click the “climbed” button
+* **Then** the **GoodTrees App* will use AJAX to update the “climbed” button by changing the color and the text to “climbed!”
 
 # Mark a tree as favorite
-As a... I want to... so that...
+As a **logged-in-user** I want to be able to **favorite** a tree, so that I can I keep a record of my **favorited trees** that I’ve climbed or want to climb in my personal **forest**.
 ## Questions
+*How would the page let the user know a tree has been “favorited”?
+  *It display the favorited tree, in the forest.
+*How would the app update the database with the “favorited” trees?
+ *We will use sequelize to POST and add favorited tree to database.
+*How would the front-end display our “favorited” trees?(maybe stretch goal depending on our implementation of how trees are displayed.)
 ## Acceptance Criteria
+1.**Given** I am a user that’s signed in.
+* **When** I click on add **favorite tree** 
+* **Then** the new tree appears listed.
+
 
 # Review a tree
-As a... I want to... so that...
+As a logged in user, I want to be able to review trees so that I and others can see my reviews.
 ## Questions
+* How will a user access the review form for a tree?
+  * User will click on a review button which will redirect them to /review/:id
+* What is included on the review form for the tree?
+  * reviewText, difficulty, funFactor, viewFromTop 
+* What type of elements are used for those form items?
+  * reviewText: `textarea`
+  * difficulty: `select` element with four `option` elements 
+    * easy (value=1), medium (value=2), hard (value=3), danger seeker (value=4)
+  * funFactor: `select` element with four `option` elements 
+    * boring (value=1), okay (value=2), enjoyable (value=3), amazing (value=4)
+  * viewFromTop: `select` element with four `option` elements 
+    * dull (value=1), good (value=2), great (value=3), mesmerizing (value=4)
+* Where should the user be redirected after reviewing?
+  * User will be redirected to the detailed view of the tree they reviewed `/trees/:id`
+
 ## Acceptance Criteria
+1. **Given** that I'm a logged-in user and
+   * **When** I'm on the `/review/:id` route
+   * **Then** there will be a review form with four fields and a "Submit" button to submit the form.
+2. **When** I try to fill out the form with empty inputs and press Enter or press the "Submit" button
+   * **Then** at the top of the form, I will see a red message "Review fields cannot be empty"
+3. **When** I try to fill out the form with valid inputs and press press Enter or press the "Submit" button
+   * **Then** I will be redirected to the detailed view of the tree I reviewed `/trees/:id`
+
+
 
 # Add future sections here...
+
