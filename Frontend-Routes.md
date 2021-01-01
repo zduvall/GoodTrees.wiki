@@ -50,7 +50,7 @@ Authentication required to access
 Navigation bar, forest with list of trees
 
 **Routes Used**
-* GET `/users` -- _list all users without details (just userName and climber score), default ordered by PK _
+* GET `/users` -- _list all users without details (just userName and climber score), default ordered by PK_
 * GET `/users/:id` -- _show user page with their climber score and forest (all trees marked as "climbed" or "want to climb")_
 
 See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on toggling between "climbed" and "want to climb"
