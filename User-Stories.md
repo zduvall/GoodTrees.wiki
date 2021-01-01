@@ -22,17 +22,17 @@ As an unauthorized user, I want to be able to login to the website via a form, s
 ### Acceptance Criteria
 **Given** that I'm a logged-out user and
 1. **When** I'm on the `/login` route
-  * **Then** there will be a login form with an email and password field and a "Login" button to submit the form.
+    * **Then** there will be a login form with an email and password field and a "Login" button to submit the form.
 2. **When** I try to fill out the form with an invalid email and password combination and the "Login" button
-  * **Then** at the top of the form, I will see a red message "Invalid climber credentials :( Please try again."
+    * **Then** at the top of the form, I will see a red message "Invalid climber credentials :( Please try again."
 3. **When** I try to fill out the form with a valid email and password and press the "Login" button
-  * **Then** I will be redirected to my profile page at `/users/:id` route.
+    * **Then** I will be redirected to my profile page at `/users/:id` route.
 4. **When** I try to navigate to any route on GoodTrees
-  * **Then** I will be redirected to the `/login` route
+    * **Then** I will be redirected to the `/login` route
 
 **Given** that I am a logged-in user
 1. **When** I refresh a page
-  * **Then** I will still be logged in and stay on that page
+    * **Then** I will still be logged in and stay on that page
 
 ## Sign Up
 As an **unauthorized user**, I want to **be able to sign up for the website via a signup form**, so that I can **access GoodTrees**.
@@ -58,82 +58,94 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 ### Acceptance Criteria
 **Given** that I'm a logged-out user and
 1.  **When** I'm on the `/login` route
-  * **Then** there will be a login form with an email and password field and a "Start Climbing" button to submit the form.
+    * **Then** there will be a login form with an email and password field and a "Start Climbing" button to submit the form.
 2. **When** I try to fill out the form with an invalid email and password combination and press the "Start Climbing" button
-  * **Then** at the top of the form, I will see a red message `Invalid inputs :( please try again`.
+    * **Then** at the top of the form, I will see a red message `Invalid inputs :( please try again`.
 3. **When** I try to fill out the form with an email that doesn't exist in the system and press Enter or press the "Login" button
-  * **Then** at the top of the form, I will see a red message `Invalid inputs :( please try again`.
+    * **Then** at the top of the form, I will see a red message `Invalid inputs :( please try again`.
 4. **When** I try to fill out the form with a valid email and password and press press Enter or press the "Login" button
-  * **Then** I will be redirected to my user page at `/users/:id`.
+    * **Then** I will be redirected to my user page at `/users/:id`.
 
 ## Nav Bar
-As a **logged in user**, I want to **see a Nav Bar** at the top of the page, so I can **navigate between various pages and logout**.
+As a **logged in user**, I want to **see a Nav Bar** at the top of the page, so I can **navigate between pages and logout**.
 
 ### Questions
   * What will the nav bar allow the user to do?
     * Navigate between pages and logout
   * Which pages will there be links to in the nav bar?
-    * My Forest `/users/:id`, Discover Trees `/trees/`, Highest Climber (stretch) `/users`
+    * "My Forest" `/users/:id`, "Find Trees" `/trees/`, and as a stretch goal, "Highest Climber" `/users`
+  * How will the links be made?
+    * Using anchor tags with an href to the corresponding page.
   * How will the nav bar allow a user to logout?
-    * Using a form with just one button that makes a `GET` request to `/logout`
+    * Using an anchor tag with an `href` to `/logout`
   * When a user clicks the logout button, what page will they be redirected to?
-    * The login page at `/login`
+    * First to `/logout` and that route handler will redirect them to `/login`
+  * How will the nav bar be created?
+    * As the layout file in our pug templates and other pug files will extend it.
 
 ### Acceptance Criteria
-1. **Given** that I am a **logged-in user**
-  * **When** I click the logout button
-  * **Then** I will be logged out and redirected to the according url/page
-2. **Given** that I am a **logged-in user**
-  * **When** I click the logout button
-  * **Then** I will be logged out and redirected to the according url/page
-3. **Given** that I am a **logged-in user**
-  * **When** I click the logout button
-  * **Then** I will be logged out and redirected to the according url/page 
+**Given** that I am a **logged-in user**
+1. **When** I click logout
+    * **Then** I will be redirected via the href on the anchor tag to `/logout` and that route handler will log me out and redirect me to `/login`
+2. **When** I click on "My Forest"
+    * **Then** I will be redirected via the href on the anchor tag to `/users/:id`
+3. **When** I click on "Find trees"
+    * **Then** I will be redirected via the href on the anchor tag to `/trees`
 
 ## View Trees
-As a **Tree Climber** I want to **view a list of trees** so that **I can find new trees that might interest me.**
+As a **logged in user** I want to **view a list of trees** so that **I can find new trees that might interest me.**
 
 ### Questions
-* How many trees can be viewed at once?
-  * i think it should be dependent on mediascreen size, lets follow the bootstrap convention for @media screen, 16 per page standard for bull screen seems like a good starting point
+* How will the trees be displayed on the screen?
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  * Potentially dependent on mediascreen size, following bootstrap convention for @media screen, 16 per page standard for bull screen seems like a good starting point
 * Will there be a search or filter option?
-  * stretch goal!
-* What route should we use?
-  * GET /trees
+  * Trees will be ordered by `PK` as a default, search and filter will be a stretch goal.
+* What route is used to view trees?
+  * A `GET` request to `/trees`
+* What happens when a user clicks on a specific tree?
+  * The user is redirected to the detailed tree view at `/trees/:id`
+* What other ways can a user interact with trees on this page?
+  * Users can add trees to their forest -- [see Mark tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/User-Stories#mark-tree-as-climbed-or-want-to-climb) below
 
 ### Acceptance Criteria
-1.**Given** I am a user 
-* **When** I use the option to view trees
-* **Then** a list of all (or filtered) trees shows up.
+**Given** that I am a **logged-in user**
+  1. **When** I use the option to view trees
+      * **Then** a list of all (or filtered) trees shows up.
+  2. **When** I click on a specific tree
+      * **Then** I will be redirect to a detailed view of that tree at `/trees/:id`.
 
 ## Create Tree
-As a **registered user**, I want to **add new trees to the site**, so that I can **review them and add them to my forest**.
+As a **registered user**, I want to **add new trees to the site**, so that I and others can **review them and add them to my forest**.
 
 ### Questions
-* What fields will be required?
-  * name, location, description and user being logging(addedBy)
-*What happens if a tree already exists?
-  * redirect the user to the single tree’s resource display -stretch goal
-*What route will trees be added on?
-  * POST /trees
-*Where will we redirect a user after creating a tree?
+* What fields will be shown on the form?
+  * `name`, `location`, and `description` (`addedBy` will be set on the backend to id of user who is logged in)
+* What happens when a user enters invalid credentials?
+    * Use express middleware to send error to a front end error display text field
+* What route is used to add trees?
+  * A `POST` request to `/trees`.
+* Where will we redirect a user after creating a tree?
   * yes, to the single tree’s resource display or the profile forest page 
-*Is this tree in the user’s forest by default?
+* Is this tree in the user’s forest by default?
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
   * Yes!
+* What happens if a tree already exists?
+  * As a stretch goal: Redirect the user to the single tree’s resource display.
 
 ### Acceptance Criteria
-1.**Given** I am a user that’s signed in
-  * **When** I fill in the add tree form with valid information
-  * **Then** the new tree appears listed.
-2.**Given** I am a user that is logged in
-  * **When** I add invalid or missing information to the form and attempt to submit
-  * **Then** the form validations fail and return me to the form with an error message.
+**Given** that I am a **logged-in user**
+  1. **When** I fill in the add tree form with valid information
+      * **Then** the new tree appears listed.
+  2. * **When** I add invalid or missing information to the form and attempt to submit
+      * **Then** the form validations fail and return me to the form with an error message.
 
 ## Mark tree as "climbed" or "want to climb"
 As a **logged-in user** I want to be able to click a button so that I an mark a tree as “climbed” or "want to climb"
 ## Questions
   * How would the page let the user know a tree has been marked as “climbed”?
-    * By disabling and changing the text and color of the corresponding "climbed" or "want to climb" button dynamically without refreshing entire page(AJAX)
+  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    * By changing the text and color dynamically without refreshing entire page(AJAX)
   * How would our app handle updating the database and the user’s climberScore?
     * Changing the BOOLEAN value to true for “Climbed!” and false to “Climbed?”
   * Where will users be able to mark trees?
@@ -142,11 +154,11 @@ As a **logged-in user** I want to be able to click a button so that I an mark a 
     * Yes, the buttons will be available on trees in their forest
     
 ### Acceptance Criteria
-1. **Given** I am a logged-in user
-  * **When** I click the “climbed” button
-  * **Then** the **GoodTrees App* will use AJAX to update the “climbed” button by changing the color and the text to “climbed!”
-2. **When** I click the “climbed” button
-  * **Then** the **GoodTrees App* will use AJAX to update the “climbed” button by changing the color and the text to “climbed!”
+**Given** I am a logged-in user
+  1. **When** I click the “climbed” button
+      * **Then** the *GoodTrees App* will use AJAX to update the climb status button by changing the color and the text to “climbed!”
+  2. **When** I click the “want to climb” button
+      * **Then** the **GoodTrees App* will use AJAX to update the climb status by changing the color and the text to “want to climb”
 
 ## View own forest
 As a logged in user, I want to be able to view my own forest so that I can keep track of which trees I have climbed and want to climb.
