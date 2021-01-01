@@ -34,4 +34,4 @@ Update a ForestConnection to toggle status of "climbed" or "want to climb" (use 
 Returns the updated ForestConnection object if successful, and returns an error otherwise.
 
 ## Create ForestConnection
-Delete a forest connection to remove that tree from users forest
+Delete a forest connection to remove that tree from users forest (use "where" to indicate userId and treeId)
