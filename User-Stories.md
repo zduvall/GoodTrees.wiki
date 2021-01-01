@@ -1,13 +1,14 @@
 # User Stories
 
-## Login
+## _Login_
 As an unauthorized user, I want to be able to login to the website via a form, so that I can access my private information.
 
 ### Questions
 * How will a user login?
   * User will login via email and password
 * What routes should we use for login?
-  * User will login via `/login` route
+  * User will be directed to a login form via `/login` route
+  * The form will use a method of `POST` with an action of `/login`
 * Where should the user be redirected after login?
   * User will be redirected to `/trees`
 * Will we allow OAuth authentication via a third party?
@@ -34,7 +35,7 @@ As an unauthorized user, I want to be able to login to the website via a form, s
 1. **When** I refresh a page
     * **Then** I will still be logged in and stay on that page
 
-## Sign Up
+## _Sign Up_
 As an **unauthorized user**, I want to **be able to sign up for the website via a signup form**, so that I can **access GoodTrees**.
 
 ### Questions
@@ -43,11 +44,12 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 * Will we confirm their password during signup?
   * User will confirm the password through a confirm password field.
 * What route should we use for signup?
-  * `/signup`
+  * User will be directed to a signup form via `/signup` route
+  * The form will use a method of `POST` with an action of `/signup`
 * Where should the user be redirected after signup?
   * Personal profile page `/users/:id` that will include personal “Forests”
 * Should we show something different because there will be no trees in the forest?
-  * Show an extra link in the middle of the page that redirects to `/trees` with an invitation to "Find trees to add to your forest!".
+  * When there are no trees, show an extra link in the middle of the page that redirects to `/trees` with an invitation to "Grow your forest by adding trees you have climbed or want to climb!".
 * Will we allow OAuth authentication via a third party?
   * Stretch Goal - yes but will be using sessions object in MVP
 * What happens if the user with the username or email already exists?
@@ -58,15 +60,15 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 ### Acceptance Criteria
 **Given** that I'm a logged-out user and
 1.  **When** I'm on the `/login` route
-    * **Then** there will be a login form with an email and password field and a "Start Climbing" button to submit the form.
+    * **Then** there will be a login form with an "Climber email" field, a "password" field, a "confirm password" field, and a "Start Climbing" button to submit the form.
 2. **When** I try to fill out the form with an invalid email and password combination and press the "Start Climbing" button
-    * **Then** at the top of the form, I will see a red message `Invalid inputs :( please try again`.
+    * **Then** at the top of the form, I will see a red message `Invalid climber inputs :( please try again`.
 3. **When** I try to fill out the form with an email that doesn't exist in the system and press Enter or press the "Login" button
-    * **Then** at the top of the form, I will see a red message `Invalid inputs :( please try again`.
+    * **Then** at the top of the form, I will see a red message `Invalid climber inputs :( please try again`.
 4. **When** I try to fill out the form with a valid email and password and press press Enter or press the "Login" button
     * **Then** I will be redirected to my user page at `/users/:id`.
 
-## Nav Bar
+## _Nav Bar_
 As a **logged in user**, I want to **see a Nav Bar** at the top of the page, so I can **navigate between pages and logout**.
 
 ### Questions
@@ -79,59 +81,67 @@ As a **logged in user**, I want to **see a Nav Bar** at the top of the page, so 
   * How will the nav bar allow a user to logout?
     * Using an anchor tag with an `href` to `/logout`
   * When a user clicks the logout button, what page will they be redirected to?
-    * First to `/logout` and that route handler will redirect them to `/login`
+    * First to `/logout` to handle the logout, and that route handler will redirect them to `/login`
   * How will the nav bar be created?
-    * As the layout file in our pug templates and other pug files will extend it.
+    * Using an unordered list in the layout file in our pug templates and other pug files will extend it.
+  * Will there be anything else on the nav bar outside of the links?
+    * Before the links, it will also say "Welcome to GoodTrees, `userName`!"
 
 ### Acceptance Criteria
 **Given** that I am a **logged-in user**
 1. **When** I click logout
     * **Then** I will be redirected via the href on the anchor tag to `/logout` and that route handler will log me out and redirect me to `/login`
 2. **When** I click on "My Forest"
-    * **Then** I will be redirected via the href on the anchor tag to `/users/:id`
+    * **Then** I will be redirected via the href on the anchor tag to `/users/:id` using their own `id`.
 3. **When** I click on "Find trees"
     * **Then** I will be redirected via the href on the anchor tag to `/trees`
+4. **When** I click on "Highest Climber"
+    * **Then** I will be redirected to `/users`
 
-## View Trees
+## _View Trees_
 As a **logged in user** I want to **view a list of trees** so that **I can find new trees that might interest me.**
 
 ### Questions
-* How will the trees be displayed on the screen?
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-  * Potentially dependent on mediascreen size, following bootstrap convention for @media screen, 16 per page standard for bull screen seems like a good starting point
-* Will there be a search or filter option?
-  * Trees will be ordered by `PK` as a default, search and filter will be a stretch goal.
+* How many trees will the user be able to see on the screen at a time?
+  * All trees will be visible as they scroll, but it will depend on mediascreen size, potentially 16 as a good starting point
+* What information will users be able to see on trees in the list?
+  * Basic information including `name` and `cityState`
+  * The `name` of the tree will have an anchor with an href to the detailed view of that tree (`/trees/:id`)
+* How will the trees be ordered?
+  * Trees will be ordered by `PK` as a default, search and filter options will be a stretch goal.
 * What route is used to view trees?
   * A `GET` request to `/trees`
 * What happens when a user clicks on a specific tree?
   * The user is redirected to the detailed tree view at `/trees/:id`
-* What other ways can a user interact with trees on this page?
-  * Users can add trees to their forest -- [see Mark tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/User-Stories#mark-tree-as-climbed-or-want-to-climb) below
+* What information will be available on the detailed tree view?
+  * Name (`name`), the closest city and/or state (`cityState`), a detailed description of it's location (`detLocation`), a description of the tree and its climb (`description`), and the user name (`userName`, with an anchor and href to that user's page `/users/:id`) of the user who created the tree.
+  * Buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/)
 
 ### Acceptance Criteria
 **Given** that I am a **logged-in user**
   1. **When** I use the option to view trees
-      * **Then** a list of all (or filtered) trees shows up.
+      * **Then** a list of all trees shows up ordered by PK showing each trees `name` and `cityState`.
   2. **When** I click on a specific tree
-      * **Then** I will be redirect to a detailed view of that tree at `/trees/:id`.
+      * **Then** I will be redirect to a detailed view of that tree at `/trees/:id` that shows `name`, `cityState`, `detLocation`, `description`, and `userName`. It will also show buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/)
 
-## Create Tree
-As a **registered user**, I want to **add new trees to the site**, so that I and others can **review them and add them to my forest**.
+## _Create Tree_
+As a **registered user**, I want to **add new trees to the site**, so that I and others can **review them and add them to our forests**.
 
 ### Questions
+* What route will be used to get to the "Create Tree" form?
+  * User will be directed to a "Create Tree" form via the `/trees/new` route
+  * The form will use a method of `POST` with an action of `/trees`
 * What fields will be shown on the form?
-  * `name`, `location`, and `description` (`addedBy` will be set on the backend to id of user who is logged in)
+  * Name (`name`), closest city and/or state (`cityState`), detailed location or address (`detLocation`), and a description of the tree and its climb (`description`) 
+  * `addedBy` will be set on the backend to id of user who is logged in and creating the tree
 * What happens when a user enters invalid credentials?
     * Use express middleware to send error to a front end error display text field
-* What route is used to add trees?
-  * A `POST` request to `/trees`.
 * Where will we redirect a user after creating a tree?
-  * yes, to the single tree’s resource display or the profile forest page 
+  * To that tree’s new detailed view page (`/trees/:id`)
 * Is this tree in the user’s forest by default?
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-  * Yes!
+  * No, but they will have an option to add it in the detailed view of the tree.
 * What happens if a tree already exists?
-  * As a stretch goal: Redirect the user to the single tree’s resource display.
+  * Due to the "uniqe" constraints on the fields to create a tree, the user will receive an error.
 
 ### Acceptance Criteria
 **Given** that I am a **logged-in user**
@@ -141,17 +151,20 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
       * **Then** the form validations fail and return me to the form with an error message.
 
 ## Mark tree as "climbed" or "want to climb"
-As a **logged-in user** I want to be able to click a button so that I an mark a tree as “climbed” or "want to climb"
+As a **logged-in user** I want to be able to click a button so that I can mark a tree as “climbed” or "want to climb"
 ## Questions
+  * Where will the buttons be available for a user?
+    * On the detailed view of trees (`/trees/:id`)
   * How would the page let the user know a tree has been marked as “climbed”?
-  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
     * By changing the text and color dynamically without refreshing entire page(AJAX)
-  * How would our app handle updating the database and the user’s climberScore?
-    * Changing the BOOLEAN value to true for “Climbed!” and false to “Climbed?”
-  * Where will users be able to mark trees?
-    * On the discover page
+  * How would our app handle updating the database?
+    * Changing the BOOLEAN value to true for “climbed” and false to “want to climb”
+  * Will users be able to mark trees from the discover page?
+    * It will be available first in the detailed view of the tree, and as a stretch goal next to the tree in the list view.
   * Will users be able to toggle how trees in their forest are marked?
-    * Yes, the buttons will be available on trees in their forest
+    * Yes, by clicking on the tree to get to the detailed view of the tree where the buttons will be available.
+  * Will users be able to remove trees from their forest?
+    * As a stretch goal, a "remove" button will be available next to trees in the forest. This will remove trees by deleting the coresponding entry in the `TreeConnections` table.
     
 ### Acceptance Criteria
 **Given** I am a logged-in user
@@ -160,12 +173,26 @@ As a **logged-in user** I want to be able to click a button so that I an mark a 
   2. **When** I click the “want to climb” button
       * **Then** the **GoodTrees App* will use AJAX to update the climb status by changing the color and the text to “want to climb”
 
-## View own forest
-As a logged in user, I want to be able to view my own forest so that I can keep track of which trees I have climbed and want to climb.
-## Questions
-## Acceptance Criteria
+## _View own forest_
+As a **logged in user**, I want to be able to **view my own forest** so that I can **keep track of trees I have climbed and want to climb**.
+### Questions
+* How will a user navigate to their own forest page?
+    * By clicking on "My Forest" in the nav bar.
+* How will the users page look?
+    * At the top of the page it will say "`userName`'s Forest", followed by a unordered list of "Trees I have climbed" and then "Trees I want to climb".
+    * Formatting can be the same as the `/trees` view
+* What will happen when a user clicks on a tree name?
+  * The same thing that happens when they click on a tree name in the `/trees` view. They will be redirected to the detailed view of the tree at `/trees/:id`.
+* Will users be able to remove trees from their forest?
+    * As a stretch goal, a "remove" button will be available next to trees in the forest, only when a user is looking at their own forest. This will remove trees by deleting the coresponding entry in the `TreeConnections` table with a `DELETE` request to `/treeConnections`. The correction row in the table will be found using `where` with the `treeId` and `userId`.
 
-## Review a tree
+### Acceptance Criteria
+1. **When** I clikc
+      * **Then** ...
+  2. **When** I ...
+      * **Then** ...
+
+## _Review a tree_
 As a logged in user, I want to be able to review trees so that I and others can see my reviews.
 
 ### Questions
