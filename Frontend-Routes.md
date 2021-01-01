@@ -8,7 +8,7 @@ Login Page
 * POST `/login` -- _login user_
 
 ## `/logout`
-Logout Page
+Logout button in navbar, authentication required to access
 
 **Route Used**
 * GET `/logout` -- _logout user_
