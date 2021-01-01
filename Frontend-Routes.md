@@ -55,6 +55,9 @@ Navigation bar, forest with list of trees
 
 See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on toggling between "climbed" and "want to climb"
 
+**Stretch Route**
+* GET `/users/:id/reviews` -- _show all reviews a user has written_
+
 ## `/reviews`
 Authentication required to access
 
