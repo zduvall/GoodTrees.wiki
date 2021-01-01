@@ -80,8 +80,10 @@ As a **logged-in user**, I want to **logout via a button on the nav bar**, so th
 1. **Given** that I am a **logged-in user**
   * **When** I click the logout button
   * **Then** I will be logged out and redirected to the according url/page 
+
 # Create Tree
 As a **registered user**, I want to **add new trees to the site**, so that I can **review them and add them to my forest**.
+
 ## Questions
 * What fields will be required?
   * name, location, description and user being logging(addedBy)
@@ -97,11 +99,11 @@ As a **registered user**, I want to **add new trees to the site**, so that I can
 
 ## Acceptance Criteria
 1.**Given** I am a user that’s signed in
-* **When** I fill in the add tree form with valid information
-* **Then** the new tree appears listed.
+  * **When** I fill in the add tree form with valid information
+  * **Then** the new tree appears listed.
 2.**Given** I am a user that is logged in
-* **When** I add invalid or missing information to the form and attempt to submit
-* **Then** the form validations fail and return me to the form with an error message.
+  * **When** I add invalid or missing information to the form and attempt to submit
+  * **Then** the form validations fail and return me to the form with an error message.
 
 # View Trees
 As a **Tree Climber** I want to **view a list of trees** so that **I can find new trees that might interest me.**
