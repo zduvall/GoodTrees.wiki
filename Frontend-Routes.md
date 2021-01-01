@@ -33,12 +33,10 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * POST `/trees` -- _create tree_
 * GET `/trees/:id` -- _show specified tree with details (description, location, avg ratings, reviews...)_
 
-**API Routes Used**
-* POST `/api/forestConnection` -- _mark tree as "climbed" or "want to climb", creates a ForestConnection between logged in user (userId) and tree they chose (treeId)_
-* PUT/PATCH `/api/forestConnection` -- _update ForestConnection_
-
 **Stretch Route**
 * GET `/trees/:id/edit` -- _show form to edit tree_
+
+See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on marking trees as "climbed" or "want to climb"
 
 ## `/users/:id`
 Authentication required to access
