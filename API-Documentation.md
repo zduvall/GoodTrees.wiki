@@ -21,7 +21,7 @@ Mark tree as "climbed" or "want to climb", creates a ForestConnection between lo
 Returns the created ForestConnection object if successful, and returns an error otherwise.
 
 ## Update ForestConnection
-Update a ForestConnection to toggle status of "climbed" or "want to climb"
+Update a ForestConnection to toggle status of "climbed" or "want to climb" (use "where" to indicate userId and treeId)
 
 |  Parameter  |   Type  |              Description              |              Notes             |
 |:-----------:|:-------:|:-------------------------------------:|:------------------------------:|
