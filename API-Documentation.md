@@ -6,10 +6,11 @@ API routes are not user-facing and should only be used by developers.
 Endpoints for the ForestConnection resource:
 
 * [Create ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#create-forestconnection): POST `/api/forestConnections`
-* [Update ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#update-forestconnection): PUT/PATCH `/api/forestConnections/:id`
+* [Update ForestConnection](https://github.com/zduvall/GoodTrees/wiki/API-Documentation#update-forestconnection): PUT/PATCH `/api/forestConnections/`
 
 ## Create ForestConnection
-Creates a new ForestConnection with a status of "climbed" or "want to climb"
+Mark tree as "climbed" or "want to climb", creates a ForestConnection between logged in user (userId) and tree they chose (treeId).
+
 |  Parameter  |   Type  |              Description              |              Notes             |
 |:-----------:|:-------:|:-------------------------------------:|:------------------------------:|
 | userId      | int     | id of user creating ForestConnection  | required, FK points to User.id |
@@ -21,6 +22,7 @@ Returns the created ForestConnection object if successful, and returns an error 
 
 ## Update ForestConnection
 Update a ForestConnection to toggle status of "climbed" or "want to climb"
+
 |  Parameter  |   Type  |              Description              |              Notes             |
 |:-----------:|:-------:|:-------------------------------------:|:------------------------------:|
 | userId      | int     | id of user creating ForestConnection  | required, FK points to User.id |
