@@ -17,8 +17,9 @@ Logout Page
 Sign Up page
 
 **Routes Used**
-* GET `/register` -- _show form to create user_
-* POST `/register` -- _create user and login user_
+* GET `/signup` -- _show form to create user_
+* POST `/signup` -- _create user and login user_
+
 
 ## `/trees/:id`
 Authentication required to access
@@ -27,11 +28,13 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * Stretch: Tree edit form, tree delete button
 
 **Routes Used**
-* GET `/trees` -- _show all trees_
+* GET `/trees` -- _show all trees without details (just name), default ordered by PK (essentially our home page)_
 * GET `/trees/new` -- _show form to create tree_
 * POST `/trees` -- _create tree_
-* GET `/trees/:id` -- _show specified tree_
-* POST `/api/forestConnection` -- _mark tree, creates a ForestConnection_
+* GET `/trees/:id` -- _show specified tree with details (description, location, avg ratings, reviews...)_
+
+**API Routes Used**
+* POST `/api/forestConnection` -- _mark tree as "climbed" or "want to climb", creates a ForestConnection between logged in user (userId) and tree they chose (treeId)_
 * PUT/PATCH `/api/forestConnection` -- _update ForestConnection_
 
 **Stretch Route**
@@ -40,14 +43,18 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 ## `/users/:id`
 Authentication required to access
 
-Navigation bar, forest, tree mark button
-* Stretch: when viewing own user page, show tree fav/unfav button
+Navigation bar, forest with list of trees
 
 **Routes Used**
 * GET `/users` -- _show all users_
 * GET `/users/:id` -- _show user page with their forest_
-* POST `/api/forestConnection` -- _mark tree, creates a ForestConnection_
-* PUT/PATCH `/api/forestConnection` -- _update ForestConnection_
+
+**API Routes Used**
+* PUT/PATCH `/api/forestConnection/:id` -- _update ForestConnection to toggle between "climbed" or "want to climb"_
+* DELETE `/api/forestConnection/:id` -- _delete ForestConnection, removes tree from forest completely_
+
+**Stretch API Route Used**
+* POST `/api/forestConnection/' when viewing own user page, show tree fav/unfav button next to trees in forest
 
 ## `/reviews/:id`
 Authentication required to access
