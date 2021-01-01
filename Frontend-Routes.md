@@ -1,4 +1,10 @@
 User-facing routes
+* [`/login`](
+* [`/logout`]
+* [`/signup`]
+* [`/trees/:id`]
+* [`/users/:id`]
+* [`/reviews`]
 
 ## `/login`
 Login Page
