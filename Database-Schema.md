@@ -1,6 +1,6 @@
 Schema for PostgresQL using Sequelize ORM
 
-![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1EBKbWx11tWTgkgKMV87wxNzhVSlZocB1)
+![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1SlWtorWiOp1sRbkki3jiWvlKSF3F048w)
 
 ## Users
 
@@ -26,9 +26,9 @@ Schema for PostgresQL using Sequelize ORM
 |:--------------:|:--------------:|:----------------------------------:|
 | id             | int            | not null, primary key              |
 | name           | string         | not null, unique, 30 chars or less |
-| cityState      | string         | not null, 40 chars or less |
+| cityState      | string         | not null, 40 chars or less         |
 | detlocation    | text           | not null, unique                   |
-| coordinates    | geography      | unique                             |
+| coordinates    | string         | unique, 255 chars or less          |
 | description    | text           | not null                           |
 | adderId        | int            | not null, references Users table   |
 | createdAt      | datetime       | not null                           |
