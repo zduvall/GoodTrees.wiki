@@ -38,7 +38,7 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `Tree` `belongsTo` `models.User`
 * Sequelize `Tree` `hasMany` `models.Review`
 * Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'` as `forestTrees`
-* Sequelize `Tree` `belongsToMany` `models.User` through `Review` join table, `otherKey: 'review'`, `foreignKey: 'treeId'` as `reviewedTrees`
+* Sequelize `Tree` `belongsToMany` `models.User` through `Review` join table, `otherKey: 'reviewId'`, `foreignKey: 'treeId'` as `reviewedTrees`
 
 ### Other details
 * `cityState` is for the city and/or state the tree is in (or closest city and/or state)
