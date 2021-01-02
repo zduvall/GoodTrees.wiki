@@ -113,16 +113,35 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
   * A `GET` request to `/trees`
 * What happens when a user clicks on a specific tree?
   * The user is redirected to the detailed tree view at `/trees/:id`
-* What information will be available on the detailed tree view?
-  * Name (`name`), the closest city and/or state (`cityState`), a detailed description of it's location (`detLocation`), a description of the tree and its climb (`description`), and the user name (`userName`, with an anchor and href to that user's page `/users/:id`) of the user who created the tree.
-  * Buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/)
 
 ### Acceptance Criteria
+
 **Given** that I am a **logged-in user**
   1. **When** I use the option to view trees
       * **Then** a list of all trees shows up ordered by PK showing each trees `name` and `cityState`.
   2. **When** I click on a specific tree
-      * **Then** I will be redirect to a detailed view of that tree at `/trees/:id` that shows `name`, `cityState`, `detLocation`, `description`, and `userName`. It will also show buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/)
+      * **Then** I will be redirect to `/trees/:id`
+
+## _View Specific Trees_
+
+As a **logged in user** I want to **view a list of trees** so that **I can find new trees that might interest me.**
+
+### Questions
+* What information will be available on the detailed tree view?
+  * Tree Name (`name`)
+  * Difficulty Score, Fun Score, View-from-Top Score (based on average ratings from the connected reviews, otherwise defaults to 0)
+  * The closest city and/or state (`cityState`)
+  * A detailed description of it's location (`detLocation`)
+  * A description of the tree and its climb (`description`)
+  * The user name (`userName`, with an anchor and href to that user's page `/users/:id`) of the user who created the tree.
+  * Buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/)
+  * An unordered list of all connected reviews
+      * Each review will show reviewer (`reviewer`), Difficulty Score (`difficulty`), Fun Score (`funFactor`), View-from-Top Score (`viewFromTop`), and the review text (`reviewText`).
+
+### Acceptance Criteria
+**Given** that I am a **logged-in user**
+  1. **When** I am viewing a specific tree
+      * **Then** I will see the tree at `/trees/:id` that shows `name`, `cityState`, `detLocation`, `description`, `userName`, buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/), and all connected reviews. Each review will show `reviewer`, `difficulty`, `funFactor`,`viewFromTop`, and `reviewText`.
 
 ## _Create Tree_
 As a **registered user**, I want to **add new trees to the site**, so that I and others can **review them and add them to our forests**.
@@ -137,7 +156,7 @@ As a **registered user**, I want to **add new trees to the site**, so that I and
 * What happens when a user enters invalid credentials?
     * Use express middleware to send error to a front end error display text field
 * Where will we redirect a user after creating a tree?
-  * To that tree’s new detailed view page (`/trees/:id`)
+  * To that detailed view page of the newly created tree (`/trees/:id`)
 * Is this tree in the user’s forest by default?
   * No, but they will have an option to add it in the detailed view of the tree.
 * What happens if a tree already exists?
@@ -150,7 +169,7 @@ As a **registered user**, I want to **add new trees to the site**, so that I and
   2. * **When** I add invalid or missing information to the form and attempt to submit
       * **Then** the form validations fail and return me to the form with an error message.
 
-## Mark tree as "climbed" or "want to climb"
+## _Mark tree as "climbed" or "want to climb"_
 As a **logged-in user** I want to be able to click a button so that I can mark a tree as “climbed” or "want to climb"
 ## Questions
   * Where will the buttons be available for a user?
@@ -158,13 +177,15 @@ As a **logged-in user** I want to be able to click a button so that I can mark a
   * How would the page let the user know a tree has been marked as “climbed”?
     * By changing the text and color dynamically without refreshing entire page(AJAX)
   * How would our app handle updating the database?
-    * Changing the BOOLEAN value to true for “climbed” and false to “want to climb”
+    * Changing the `BOOLEAN` value to `true` for “climbed” and `false` to “want to climb”
   * Will users be able to mark trees from the discover page?
-    * It will be available first in the detailed view of the tree, and as a stretch goal next to the tree in the list view.
+    * Marking trees will only be available in the detailed view of a specific tree at first, and as a stretch goal next to the tree in the list view.
   * Will users be able to toggle how trees in their forest are marked?
     * Yes, by clicking on the tree to get to the detailed view of the tree where the buttons will be available.
   * Will users be able to remove trees from their forest?
-    * As a stretch goal, a "remove" button will be available next to trees in the forest. This will remove trees by deleting the coresponding entry in the `TreeConnections` table.
+    * As a stretch goal, a "remove" button will be available next to trees in the forest. This will remove trees by deleting the coresponding entry in the `ForestConnections` table.
+  * What will happen if a user clicks on "climbed" or "Want to climb" and the tree is already in their forest?
+    * A new row in the `ForestConnections` table will not be created, rather it will be changed if they clicked a different button or nothing will happen if it already exists. As such, any time a user clicks one of these buttons, we will have to first check if a connection already exists. If it already exists with the button they clicked, we can send an alert to the browser that says "You have already marked this tree as climbed" or "You have already marked this tree as not climbed"
     
 ### Acceptance Criteria
 **Given** I am a logged-in user
@@ -172,14 +193,16 @@ As a **logged-in user** I want to be able to click a button so that I can mark a
       * **Then** the *GoodTrees App* will use AJAX to update the climb status button by changing the color and the text to “climbed!”
   2. **When** I click the “want to climb” button
       * **Then** the **GoodTrees App* will use AJAX to update the climb status by changing the color and the text to “want to climb”
+  3. **When** I click either button on a tree that is already in my forest
+      * **Then** either nothing will happen in the database and an alert will be sent to the browser or the row in the `ForestConnections` table will be updated if it is different from what is already there.
 
-## _View own forest_
+## _View own forest and Climb Status_
 As a **logged in user**, I want to be able to **view my own forest** so that I can **keep track of trees I have climbed and want to climb**.
 ### Questions
 * How will a user navigate to their own forest page?
-    * By clicking on "My Forest" in the nav bar.
+    * By clicking on "My Forest" in the [nav bar](https://github.com/zduvall/GoodTrees/wiki/User-Stories#nav-bar).
 * How will the users page look?
-    * At the top of the page it will say "`userName`'s Forest", followed by a unordered list of "Trees I have climbed" and then "Trees I want to climb".
+    * At the top of the page it will say "`userName`'s Forest", followed by their "Climber Status" ([handled below](https://github.com/zduvall/GoodTrees/wiki/User-Stories#climb-status)) an unordered list of "Trees I have climbed" and then "Trees I want to climb".
     * Formatting can be the same as the `/trees` view
 * What will happen when a user clicks on a tree name?
   * The same thing that happens when they click on a tree name in the `/trees` view. They will be redirected to the detailed view of the tree at `/trees/:id`.
@@ -187,17 +210,17 @@ As a **logged in user**, I want to be able to **view my own forest** so that I c
     * As a stretch goal, a "remove" button will be available next to trees in the forest, only when a user is looking at their own forest. This will remove trees by deleting the coresponding entry in the `TreeConnections` table with a `DELETE` request to `/treeConnections`. The correction row in the table will be found using `where` with the `treeId` and `userId`.
 
 ### Acceptance Criteria
-1. **When** I clikc
-      * **Then** ...
-  2. **When** I ...
-      * **Then** ...
+1. **When** I am viewing my own forest page
+      * **Then** I will see "`userName`'s Foest" at the top, followed by a list of "Trees I have climbed" and then "Trees I want to climb".
+  2. **When** I click on the tree names of trees in my forest
+      * **Then** I will be redirected to that trees detailed page view at `/trees/:id`
 
 ## _Review a tree_
-As a logged in user, I want to be able to review trees so that I and others can see my reviews.
+As a **logged in user**, I want to be able to **review trees** so that I and others **read see my reviews**.
 
 ### Questions
 * How will a user access the review form for a tree?
-  * User will click on a review button which will redirect them to /review/:id
+  * User will click on a review button which will redirect them to `/reviews/new`
 * What is included on the review form for the tree?
   * reviewText, difficulty, funFactor, viewFromTop 
 * What type of elements are used for those form items?
@@ -213,7 +236,7 @@ As a logged in user, I want to be able to review trees so that I and others can 
 
 ### Acceptance Criteria
 1. **Given** that I'm a logged-in user and
-   * **When** I'm on the `/review/:id` route
+   * **When** I'm on the `/reviews/new` route
    * **Then** there will be a review form with four fields and a "Submit" button to submit the form.
 2. **When** I try to fill out the form with empty inputs and press Enter or press the "Submit" button
    * **Then** at the top of the form, I will see a red message "Review fields cannot be empty"
@@ -221,8 +244,10 @@ As a logged in user, I want to be able to review trees so that I and others can 
    * **Then** I will be redirected to the detailed view of the tree I reviewed `/trees/:id`
 
 ## Climb Status
-As a user, I want to know my climb status, so I can be motivated to get out there and climb more trees.
+As a **logged in user**, I want to **know my "Climb Status"**, so I can **be motivated to get out there and climb more trees**.
 ### Questions
+* Where will a user see their climb score?
+    * In the user
 ### Acceptance Criteria
 
 &nbsp;
