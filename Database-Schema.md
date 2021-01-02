@@ -75,7 +75,7 @@ Schema for PostgresQL using Sequelize ORM
 | id             | int            | not null, primary key            |
 | reviewText     | text           |                                  |
 | treeId         | int            | not null, references Trees table |
-| userId         | int            | not null, references Users table |
+| reviewer       | int            | not null, references Users table |
 | difficulty     | int            | default empty, 1 - 4             |
 | funFactor      | int            | default empty, 1 - 4             |
 | viewFromTop    | int            | default empty, 1 - 4             |
