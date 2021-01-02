@@ -73,13 +73,13 @@ Navigation bar, form to review a tree
 * layout.pug for nav bar (all pages extend this)
 * mixins.pug for tree mixin for undetailed view of a tree
 * Trees
-  * all-trees.pug to view list of all trees (use tree mixin)
-  * tree.pug to view details of a specific tree
-  * create-tree.pug to view form to create a new tree
-  * review-tree.pug to view form for creating a review
+  * all-trees.pug to view list of all trees (use tree mixin) from `GET` `/trees`
+  * tree.pug to view details of a specific tree from `GET` `/trees/:id`
+  * create-tree.pug to view form to create a new tree from `GET` `/trees/new`
+  * review-tree.pug to view form for creating a review from `GET` `/reviews/new`
 * Users
-  * user.pug to view user’s forest and climber score (use tree mixin)
-  * login.pug to view form to login
-  * sign-up.pug to view form to register/create a user
-  * highest-climber.pug (stretch goal) to view all users ranked by climber score
+  * user.pug to view user’s forest and climber score (use tree mixin) from `GET` `/users/:id`
+  * login.pug to view form to login from `GET` `/login`
+  * sign-up.pug to view form to register/create a user from `GET` `/signup`
+  * highest-climber.pug (stretch goal) to view all users ranked by climber score from `GET` `/users`
 
