@@ -1,6 +1,6 @@
 Schema for PostgresQL using Sequelize ORM
 
-![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1cVyXPiB42xDdAOs68Qk8eV3M3W4-Eug2)
+![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1W2pqngQ6OUEnKQX6FGUg6DVeoTgCyyDD)
 
 ## Users
 
@@ -8,7 +8,7 @@ Schema for PostgresQL using Sequelize ORM
 |:--------------:|:--------------:|:----------------------------------:|
 | id             | int            | not null, primary key              |
 | username       | string         | not null, unique, 20 chars or less |
-| email          | string         | not null, unique, 60 chars or less |
+| email          | string         | not null, unique, 255 chars or less|
 | hashedPassword | string         | not null, STRING.BINARY            |
 | createdAt      | datetime       | not null                           |
 | updatedAt      | datetime       | not null                           |
