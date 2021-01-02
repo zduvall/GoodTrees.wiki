@@ -37,7 +37,7 @@ Schema for PostgresQL using Sequelize ORM
 ### Model Associations:
 * Sequelize `Tree` `belongsTo` `models.User`
 * Sequelize `Tree` `hasMany` `models.Review`
-* Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'` as `climbedTrees`
+* Sequelize `Tree` `belongsToMany` `models.User` through `ForestConnection` join table, `otherKey: 'userId'`, `foreignKey: 'treeId'` as `forestTrees`
 * Sequelize `Tree` `belongsToMany` `models.User` through `Review` join table, `otherKey: 'review'`, `foreignKey: 'treeId'` as `reviewedTrees`
 
 ### Other details
