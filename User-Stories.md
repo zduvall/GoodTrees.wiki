@@ -1,4 +1,18 @@
 # User Stories
+* [Login](https://github.com/zduvall/GoodTrees/wiki/User-Stories#login)
+* [Sign Up](https://github.com/zduvall/GoodTrees/wiki/User-Stories#sign-up)
+* [Nav Bar](https://github.com/zduvall/GoodTrees/wiki/User-Stories#nav-bar)
+* [View Trees](https://github.com/zduvall/GoodTrees/wiki/User-Stories#view-trees)
+* [View Specific Tree](https://github.com/zduvall/GoodTrees/wiki/User-Stories#view-specific-tree)
+* [Create Tree](https://github.com/zduvall/GoodTrees/wiki/User-Stories#create-tree)
+* [Mark tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/User-Stories#mark-tree-as-climbed-or-want-to-climb)
+* [View User Page](https://github.com/zduvall/GoodTrees/wiki/User-Stories#view-user-page) 
+* [Review Tree](https://github.com/zduvall/GoodTrees/wiki/User-Stories#review-tree)
+* [Climber Score](https://github.com/zduvall/GoodTrees/wiki/User-Stories#climber-score)
+
+# User Story Stretch Goals
+* [Highest Climbers](https://github.com/zduvall/GoodTrees/wiki/User-Stories#highest-climbers)
+* [Mark a Tree as Favorite](https://github.com/zduvall/GoodTrees/wiki/User-Stories#mark-a-tree-as-favorite)
 
 ## _Login_
 As an unauthorized user, I want to be able to login to the website via a form, so that I can access my private information.
@@ -122,7 +136,7 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
   2. **When** I click on a specific tree
       * **Then** I will be redirect to `/trees/:id`
 
-## _View Specific Trees_
+## _View Specific Tree_
 
 As a **logged in user** I want to **view a list of trees** so that **I can find new trees that might interest me.**
 
@@ -196,7 +210,7 @@ As a **logged-in user** I want to be able to click a button so that I can mark a
   3. **When** I click either button on a tree that is already in my forest
       * **Then** either nothing will happen in the database and an alert will be sent to the browser or the row in the `ForestConnections` table will be updated if it is different from what is already there.
 
-## _View User Pages_
+## _View User Page_
 As a **logged in user**, I want to be able to **view my own forest and climber score** so that I can **keep track of trees I have climbed and want to climb**.
 ### Questions
 * How will a user navigate to their own forest page?
@@ -216,7 +230,7 @@ As a **logged in user**, I want to be able to **view my own forest and climber s
   2. **When** I click on the tree names of trees in my forest
       * **Then** I will be redirected to that trees detailed page view at `/trees/:id`
 
-## _Review a tree_
+## _Review tree_
 As a **logged in user**, I want to be able to **review trees** so that I and others **read see my reviews**.
 
 ### Questions
