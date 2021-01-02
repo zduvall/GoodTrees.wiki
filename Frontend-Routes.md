@@ -74,14 +74,15 @@ Navigation bar, form to review a tree
 * utils.pug for:
   * `tree` mixin for undetailed view of a tree
   * `validationErrorSummary` mixin for displaying errors
+* `field` mixin for creating fields in our forms
 * Trees
   * all-trees.pug to view list of all trees (use tree mixin) -- `GET` `/trees`
   * tree.pug to view details of a specific tree -- `GET` `/trees/:id`
-  * create-tree.pug to view form to create a new tree (use validationErrorSummary mixin) -- `GET` `/trees/new`
-  * review-tree.pug to view form for creating a review (use validationErrorSummary mixin) -- `GET` `/reviews/new`
+  * create-tree.pug to view form to create a new tree (use validationErrorSummary mixin and field mixin) -- `GET` `/trees/new`
+  * review-tree.pug to view form for creating a review (use validationErrorSummary mixin and field mixin) -- `GET` `/reviews/new`
 * Users
   * user.pug to view user’s forest and climber score (use tree mixin) -- `GET` `/users/:id`
-  * login.pug to view form to login (use validationErrorSummary mixin) -- `GET` `/login`
-  * sign-up.pug to view form to register/create a user (use validationErrorSummary mixin) -- `GET` `/signup`
+  * login.pug to view form to login (use validationErrorSummary mixin and field mixin) -- `GET` `/login`
+  * sign-up.pug to view form to register/create a user (use validationErrorSummary mixin and field mixin) -- `GET` `/signup`
   * highest-climber.pug (stretch goal) to view all users ranked by climber score -- `GET` `/users`
 
