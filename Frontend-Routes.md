@@ -64,6 +64,6 @@ Authentication required to access
 Navigation bar, form to review a tree
 
 **Routes Used**
-* GET `/reviews` -- _show review form_
+* GET `/reviews/new` -- _show review form_
 * POST `/reviews` -- _create review_
 
