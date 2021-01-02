@@ -30,7 +30,7 @@ Schema for PostgresQL using Sequelize ORM
 | detlocation    | text           | not null, unique                   |
 | coordinates    | geography      | unique                             |
 | description    | text           | not null                           |
-| addedBy        | int            | not null, references Users table   |
+| adderId        | int            | not null, references Users table   |
 | createdAt      | datetime       | not null                           |
 | updatedAt      | datetime       | not null                           |
 
