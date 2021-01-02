@@ -230,7 +230,7 @@ As a **logged in user**, I want to be able to **view my own forest and climber s
   2. **When** I click on the tree names of trees in my forest
       * **Then** I will be redirected to that trees detailed page view at `/trees/:id`
 
-## _Review tree_
+## _Review Tree_
 As a **logged in user**, I want to be able to **review trees** so that I and others **read see my reviews**.
 
 ### Questions
@@ -258,7 +258,7 @@ As a **logged in user**, I want to be able to **review trees** so that I and oth
   3. **When** I try to fill out the form with valid inputs and press press Enter or press the "Submit" button
       * **Then** I will be redirected to the detailed view of the tree I reviewed `/trees/:id`
 
-## Climber Score
+## _Climber Score_
 As a **logged in user**, I want to **know my "Climber Score"**, so I can **be motivated to get out there and climb more trees**.
 ### Questions
 * Where will a user a climb score?
