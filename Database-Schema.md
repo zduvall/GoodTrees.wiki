@@ -76,9 +76,9 @@ Schema for PostgresQL using Sequelize ORM
 | reviewText     | text           |                                  |
 | treeId         | int            | not null, references Trees table |
 | reviewerId     | int            | not null, references Users table |
-| difficulty     | int            | default empty, 1 - 4             |
-| funFactor      | int            | default empty, 1 - 4             |
-| viewFromTop    | int            | default empty, 1 - 4             |
+| difficulty     | int            | 1 - 4                            |
+| funFactor      | int            | 1 - 4                            |
+| viewFromTop    | int            | 1 - 4.                           |
 | createdAt      | datetime       | not null                         |
 | updatedAt      | datetime       | not null                         |
 
