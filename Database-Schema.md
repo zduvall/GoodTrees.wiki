@@ -18,6 +18,8 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `User` `hasMany` `models.Tree`
 * Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnection` join table, `otherKey: 'treeId'`, `foreignKey: 'userId'` as `climbedTrees`
 * Sequelize `User` `belongsToMany` `models.Tree` through `Review` join table, `otherKey: 'treeId'`, `foreignKey: 'reviewer'` as `reviewedTrees`
+### Other details
+* `hashedPassword` - type of STRING.BINARY in sequelize
 
 ## Trees 
 | Attribute Name | Attribute Type |             Constraints            |
