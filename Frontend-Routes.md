@@ -5,6 +5,7 @@ User-facing routes
 * [`/trees/:id`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#treesid)
 * [`/users/:id`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#usersid)
 * [`/reviews`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#reviews)
+* [Corresponding .pug files](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#pug-files)
 
 ## `/login`
 Login Page
@@ -66,4 +67,19 @@ Navigation bar, form to review a tree
 **Routes Used**
 * GET `/reviews/new` -- _show review form_
 * POST `/reviews` -- _create review_
+
+## .pug files
+
+* layout.pug for nav bar (all pages extend this)
+* mixins.pug for tree mixin for undetailed view of a tree
+* Trees
+  * all-trees.pug to view list of all trees (use tree mixin)
+  * tree.pug to view details of a specific tree
+  * create-tree.pug to view form to create a new tree
+  * review-tree.pug to view form for creating a review
+* Users
+  * user.pug to view user’s forest and climber score (use tree mixin)
+  * login.pug to view form to login
+  * sign-up.pug to view form to register/create a user
+  * highest-climber.pug (stretch goal) to view all users ranked by climber score
 
