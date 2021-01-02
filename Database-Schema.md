@@ -17,7 +17,7 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `User` `hasMany` `models.Review`
 * Sequelize `User` `hasMany` `models.Tree`
 * Sequelize `User` `belongsToMany` `models.Tree` through `ForestConnection` join table, `otherKey: 'treeId'`, `foreignKey: 'userId'` as `forestTrees`
-* Sequelize `User` `belongsToMany` `models.Tree` through `Review` join table, `otherKey: 'treeId'`, `foreignKey: 'reviewer'` as `reviewedTrees`
+* Sequelize `User` `belongsToMany` `models.Tree` through `Review` join table, `otherKey: 'treeId'`, `foreignKey: 'reviewerId'` as `reviewedTrees`
 ### Other details
 * `hashedPassword` - type of STRING.BINARY in sequelize
 
@@ -75,7 +75,7 @@ Schema for PostgresQL using Sequelize ORM
 | id             | int            | not null, primary key            |
 | reviewText     | text           |                                  |
 | treeId         | int            | not null, references Trees table |
-| reviewer       | int            | not null, references Users table |
+| reviewerId     | int            | not null, references Users table |
 | difficulty     | int            | default empty, 1 - 4             |
 | funFactor      | int            | default empty, 1 - 4             |
 | viewFromTop    | int            | default empty, 1 - 4             |
