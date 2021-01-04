@@ -74,7 +74,7 @@ Navigation bar, form to review a tree
 * `utils.pug` for:
   * `tree` mixin for undetailed view of a tree
   * `validationErrorSummary` mixin for displaying errors
-* `field` mixin for creating fields in our forms
+  * `field` mixin for creating fields in our forms
 * Trees
   * `all-trees.pug` to view list of all trees (use tree mixin) -- `GET` `/trees`
   * `tree.pug` to view details of a specific tree -- `GET` `/trees/:id`
