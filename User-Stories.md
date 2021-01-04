@@ -41,7 +41,7 @@ As an unauthorized user, I want to be able to login to the website via a form, s
 2. **When** I try to fill out the form with an invalid email and password combination and the "Login" button
     * **Then** at the top of the form, I will see a red message "Invalid climber credentials :( Please try again."
 3. **When** I try to fill out the form with a valid email and password and press the "Login" button
-    * **Then** I will be redirected to my profile page at `/users/:id` route.
+    * **Then** I will be redirected to my profile page at `/users/:id(\\d+)` route.
 4. **When** I try to navigate to any route on GoodTrees
     * **Then** I will be redirected to the `/login` route
 
@@ -61,7 +61,7 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
   * User will be directed to a signup form via `/signup` route
   * The form will use a method of `POST` with an action of `/signup`
 * Where should the user be redirected after signup?
-  * Personal profile page `/users/:id` that will include personal “Forests”
+  * Personal profile page `/users/:id(\\d+)` that will include personal “Forests”
 * Should we show something different because there will be no trees in the forest?
   * When there are no trees, show an extra link in the middle of the page that redirects to `/trees` with an invitation to "Grow your forest by adding trees you have climbed or want to climb!".
 * Will we allow OAuth authentication via a third party?
@@ -80,7 +80,7 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 3. **When** I try to fill out the form with an email that doesn't exist in the system and press Enter or press the "Login" button
     * **Then** at the top of the form, I will see a red message `Invalid climber inputs :( please try again`.
 4. **When** I try to fill out the form with a valid email and password and press press Enter or press the "Login" button
-    * **Then** I will be redirected to my user page at `/users/:id`.
+    * **Then** I will be redirected to my user page at `/users/:id(\\d+)`.
 
 ## _Nav Bar_
 As a **logged in user**, I want to **see a Nav Bar** at the top of the page, so I can **navigate between pages and logout**.
@@ -89,7 +89,7 @@ As a **logged in user**, I want to **see a Nav Bar** at the top of the page, so 
   * What will the nav bar allow the user to do?
     * Navigate between pages and logout
   * Which pages will there be links to in the nav bar?
-    * "My Forest" `/users/:id`, "Find Trees" `/trees/`, and as a stretch goal, "Highest Climber" `/users`
+    * "My Forest" `/users/:id(\\d+)`, "Find Trees" `/trees/`, and as a stretch goal, "Highest Climber" `/users`
   * How will the links be made?
     * Using anchor tags with an href to the corresponding page.
   * How will the nav bar allow a user to logout?
@@ -106,7 +106,7 @@ As a **logged in user**, I want to **see a Nav Bar** at the top of the page, so 
 1. **When** I click logout
     * **Then** I will be redirected via the href on the anchor tag to `/logout` and that route handler will log me out and redirect me to `/login`
 2. **When** I click on "My Forest"
-    * **Then** I will be redirected via the href on the anchor tag to `/users/:id` using their own `id`.
+    * **Then** I will be redirected via the href on the anchor tag to `/users/:id(\\d+)` using their own `id`.
 3. **When** I click on "Find trees"
     * **Then** I will be redirected via the href on the anchor tag to `/trees`
 4. **When** I click on "Highest Climber"
@@ -120,13 +120,13 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
   * All trees will be visible as they scroll, but it will depend on mediascreen size, potentially 16 as a good starting point
 * What information will users be able to see on trees in the list?
   * Basic information including `name` and `cityState`
-  * The `name` of the tree will have an anchor with an href to the detailed view of that tree (`/trees/:id`)
+  * The `name` of the tree will have an anchor with an href to the detailed view of that tree (`/trees/:id(\\d+)`)
 * How will the trees be ordered?
   * Trees will be ordered by `PK` as a default, search and filter options will be a stretch goal.
 * What route is used to view trees?
   * A `GET` request to `/trees`
 * What happens when a user clicks on a specific tree?
-  * The user is redirected to the detailed tree view at `/trees/:id`
+  * The user is redirected to the detailed tree view at `/trees/:id(\\d+)`
 
 ### Acceptance Criteria
 
@@ -134,7 +134,7 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
   1. **When** I use the option to view trees
       * **Then** a list of all trees shows up ordered by PK showing each trees `name` and `cityState`.
   2. **When** I click on a specific tree
-      * **Then** I will be redirect to `/trees/:id`
+      * **Then** I will be redirect to `/trees/:id(\\d+)`
 
 ## _View Specific Tree_
 
@@ -147,7 +147,7 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
   * The closest city and/or state (`cityState`)
   * A detailed description of it's location (`detLocation`)
   * A description of the tree and its climb (`description`)
-  * The user name (`userName`, with an anchor and href to that user's page `/users/:id`) of the user who created the tree.
+  * The user name (`userName`, with an anchor and href to that user's page `/users/:id(\\d+)`) of the user who created the tree.
   * Buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/User-Stories#mark-tree-as-climbed-or-want-to-climb)
   * An unordered list of all connected reviews
       * Each review will show reviewer (`reviewer`), Difficulty Score (`difficulty`), Fun Score (`funFactor`), View-from-Top Score (`viewFromTop`), and the review text (`reviewText`).
@@ -155,7 +155,7 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
 ### Acceptance Criteria
 **Given** that I am a **logged-in user**
   1. **When** I am viewing a specific tree
-      * **Then** I will see the tree at `/trees/:id` that shows `name`, `cityState`, `detLocation`, `description`, `userName`, buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/User-Stories#mark-tree-as-climbed-or-want-to-climb), and all connected reviews. Each review will show `reviewer`, `difficulty`, `funFactor`,`viewFromTop`, and `reviewText`.
+      * **Then** I will see the tree at `/trees/:id(\\d+)` that shows `name`, `cityState`, `detLocation`, `description`, `userName`, buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/zduvall/GoodTrees/wiki/User-Stories#mark-tree-as-climbed-or-want-to-climb), and all connected reviews. Each review will show `reviewer`, `difficulty`, `funFactor`,`viewFromTop`, and `reviewText`.
 
 ## _Create Tree_
 As a **registered user**, I want to **add new trees to the site**, so that I and others can **review them and add them to our forests**.
@@ -170,7 +170,7 @@ As a **registered user**, I want to **add new trees to the site**, so that I and
 * What happens when a user enters invalid credentials?
     * Use express middleware to send error to a front end error display text field
 * Where will we redirect a user after creating a tree?
-  * To that detailed view page of the newly created tree (`/trees/:id`)
+  * To that detailed view page of the newly created tree (`/trees/:id(\\d+)`)
 * Is this tree in the user’s forest by default?
   * No, but they will have an option to add it in the detailed view of the tree.
 * What happens if a tree already exists?
@@ -187,7 +187,7 @@ As a **registered user**, I want to **add new trees to the site**, so that I and
 As a **logged-in user** I want to be able to click a button so that I can mark a tree as “climbed” or "want to climb"
 ## Questions
   * Where will the buttons be available for a user?
-    * On the detailed view of trees (`/trees/:id`)
+    * On the detailed view of trees (`/trees/:id(\\d+)`)
   * How would the page let the user know a tree has been marked as “climbed”?
     * By changing the text and color dynamically without refreshing entire page(AJAX)
   * How would our app handle updating the database?
@@ -219,7 +219,7 @@ As a **logged in user**, I want to be able to **view my own forest and climber s
     * At the top of the page it will say "`userName`'s Forest", followed by their "`userName`'s Climber Score" ([handled below](https://github.com/zduvall/GoodTrees/wiki/User-Stories#climber-score), defaults to `0`) an unordered list of "Trees I have climbed" and then "Trees I want to climb".
     * Formatting can be the same as the `/trees` view
 * What will happen when a user clicks on a tree name?
-  * The same thing that happens when they click on a tree name in the `/trees` view. They will be redirected to the detailed view of the tree at `/trees/:id`.
+  * The same thing that happens when they click on a tree name in the `/trees` view. They will be redirected to the detailed view of the tree at `/trees/:id(\\d+)`.
 * Will users be able to remove trees from their forest?
     * As a stretch goal, a "remove" button will be available next to trees in the forest, only when a user is looking at their own forest. This will remove trees by deleting the coresponding entry in the `TreeConnections` table with a `DELETE` request to `/treeConnections`. The correction row in the table will be found using `where` with the `treeId` and `userId`.
 
@@ -228,7 +228,7 @@ As a **logged in user**, I want to be able to **view my own forest and climber s
 1. **When** I am viewing my own forest page
       * **Then** I will see "`userName`'s Foest" at the top, followed by a list of "Trees I have climbed" and then "Trees I want to climb".
   2. **When** I click on the tree names of trees in my forest
-      * **Then** I will be redirected to that trees detailed page view at `/trees/:id`
+      * **Then** I will be redirected to that trees detailed page view at `/trees/:id(\\d+)`
 
 ## _Review Tree_
 As a **logged in user**, I want to be able to **review trees** so that I and others **read see my reviews**.
@@ -247,7 +247,7 @@ As a **logged in user**, I want to be able to **review trees** so that I and oth
   * viewFromTop: `select` element with four `option` elements 
     * dull (value=1), good (value=2), great (value=3), mesmerizing (value=4)
 * Where should the user be redirected after reviewing?
-  * User will be redirected to the detailed view of the tree they reviewed `/trees/:id`
+  * User will be redirected to the detailed view of the tree they reviewed `/trees/:id(\\d+)`
 
 ### Acceptance Criteria
 **Given** that I'm a logged-in user and
@@ -256,19 +256,19 @@ As a **logged in user**, I want to be able to **review trees** so that I and oth
   2. **When** I try to fill out the form with empty inputs press the "Submit" button
       * **Then** at the top of the form, I will see a red message "Review fields cannot be empty"
   3. **When** I try to fill out the form with valid inputs and press press Enter or press the "Submit" button
-      * **Then** I will be redirected to the detailed view of the tree I reviewed `/trees/:id`
+      * **Then** I will be redirected to the detailed view of the tree I reviewed `/trees/:id(\\d+)`
 
 ## _Climber Score_
 As a **logged in user**, I want to **know my "Climber Score"**, so I can **be motivated to get out there and climb more trees**.
 ### Questions
 * Where will a user a climb score?
-    * In a [user page](https://github.com/zduvall/GoodTrees/wiki/User-Stories#view-own-forest-and-climber-score) at `/users/:id`
+    * In a [user page](https://github.com/zduvall/GoodTrees/wiki/User-Stories#view-own-forest-and-climber-score) at `/users/:id(\\d+)`
 * How will a user's climb score be calculated?
     * By adding up the number of trees they have climbed with more difficult trees being worth more points.
     * We will have a function that calculates a user's climb score that can be invoked here and potentially in our stretch goal below
 ### Acceptance Criteria
 **Given** that I'm a logged-in user and
-   1. **When** I'm on a `/users/:id` route
+   1. **When** I'm on a `/users/:id(\\d+)` route
       * **Then** I will see a Climber Score near the top of the screen under "`userName`'s Forest"
 
 &nbsp;
@@ -285,7 +285,7 @@ As a **logged in user** I want to **be able click a "Highest Climbers" button in
 * How will all users be displayed?
     * In an ordered list of `userName`: followed by the calculated climber score.
 * What will happen if a user clicks on a `userName`?
-    * The user will be redirected to that users forest and climber score page at `/users/:id`
+    * The user will be redirected to that users forest and climber score page at `/users/:id(\\d+)`
 
 ### Acceptance Criteria
 
@@ -293,7 +293,7 @@ As a **logged in user** I want to **be able click a "Highest Climbers" button in
    1. **When** I'm on the `/users/` route
       * **Then** I will see a list of all `userNames` and their climber scores ordered from highest to lowest.
     2. **When** I click on a `userName`
-      * **Then** I will be redirected to that user's page `/users/:id`.
+      * **Then** I will be redirected to that user's page `/users/:id(\\d+)`.
 
 ## _Mark a tree as favorite_
 
