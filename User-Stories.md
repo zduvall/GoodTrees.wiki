@@ -60,8 +60,8 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 * Will we confirm their password during signup?
   * User will confirm the password through a confirm password field.
 * What route should we use for signup?
-  * User will be directed to a signup form via `/signup` route
-  * The form will use a method of `POST` with an action of `/signup`
+  * User will be directed to a signup form via `/sign-up` route
+  * The form will use a method of `POST` with an action of `/sign-up`
 * Where should the user be redirected after signup?
   * Personal profile page `/users/:id(\\d+)` that will include personal “Forests”
 * Will we allow OAuth authentication via a third party?
