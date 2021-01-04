@@ -64,8 +64,6 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
   * The form will use a method of `POST` with an action of `/signup`
 * Where should the user be redirected after signup?
   * Personal profile page `/users/:id(\\d+)` that will include personal “Forests”
-* Should we show something different because there will be no trees in the forest?
-  * When there are no trees, show an extra link in the middle of the page that redirects to `/trees` with an invitation to "Grow your forest by adding trees you have climbed or want to climb!".
 * Will we allow OAuth authentication via a third party?
   * Stretch Goal - yes but will be using sessions object in MVP
 * What happens if the user with the username or email already exists?
@@ -224,6 +222,8 @@ As a **logged in user**, I want to be able to **view my own forest and climber s
 * How will the user's page look?
     * At the top of the page it will say "`userName`'s Forest", followed by their "`userName`'s Climber Score" ([handled below](https://github.com/zduvall/GoodTrees/wiki/User-Stories#climber-score), defaults to `0`) an unordered list of "Trees I have climbed" and then "Trees I want to climb".
     * Formatting can be the same as the `/trees` view
+* Should we show something different for a new user because there will be no trees in the forest?
+  * When there are no trees, show an extra link in the middle of the page that redirects to `/trees` with an invitation to "Grow your forest by adding trees you have climbed or want to climb!".
 * What will happen when a user clicks on a tree name?
   * The same thing that happens when they click on a tree name in the `/trees` view. They will be redirected to the detailed view of the tree at `/trees/:id(\\d+)`.
 * Will users be able to remove trees from their forest?
