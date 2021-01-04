@@ -130,6 +130,7 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
 * What happens when a user clicks on a specific tree?
   * The user is redirected to the detailed tree view at `/trees/:id(\\d+)`
 
+
 ### Acceptance Criteria
 
 **Given** that I am a **logged-in user**
