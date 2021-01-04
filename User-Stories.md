@@ -33,6 +33,8 @@ As an unauthorized user, I want to be able to login to the website via a form, s
   * Not yet -- maybe in a future story
 * Should logging in use session-based or use token-based authentication?
   * We will use session-based auth
+* How will we protect from cross-site request forgery?
+  * We will use the `csurf` package
 
 ### Acceptance Criteria
 **Given** that I'm a logged-out user and
@@ -70,6 +72,8 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
   * Use express middleware to send error to a front end error display text field
 * What happens if the user enters the wrong password confirmation?
   * Use express middleware to send error to a front end error display text field
+* How will we protect from cross-site request forgery?
+  * We will use the `csurf` package
 
 ### Acceptance Criteria
 **Given** that I'm a logged-out user and
@@ -175,6 +179,8 @@ As a **registered user**, I want to **add new trees to the site**, so that I and
   * No, but they will have an option to add it in the detailed view of the tree.
 * What happens if a tree already exists?
   * Due to the "uniqe" constraints on the fields to create a tree, the user will receive an error.
+* How will we protect from cross-site request forgery?
+  * We will use the `csurf` package
 
 ### Acceptance Criteria
 **Given** that I am a **logged-in user**
@@ -248,6 +254,8 @@ As a **logged in user**, I want to be able to **review trees** so that I and oth
     * dull (value=1), good (value=2), great (value=3), mesmerizing (value=4)
 * Where should the user be redirected after reviewing?
   * User will be redirected to the detailed view of the tree they reviewed `/trees/:id(\\d+)`
+* How will we protect from cross-site request forgery?
+  * We will use the `csurf` package
 
 ### Acceptance Criteria
 **Given** that I'm a logged-in user and
