@@ -24,7 +24,7 @@ As an unauthorized user, I want to be able to login to the website via a form, s
   * User will be directed to a login form via `/login` route
   * The form will use a method of `POST` with an action of `/login`
 * Where should the user be redirected after login?
-  * User will be redirected to `/trees`
+  * [Personal profile page](https://github.com/zduvall/GoodTrees/wiki/User-Stories#view-user-page) `/users/:id(\\d+)` that will include personal “Forests”
 * Will we allow OAuth authentication via a third party?
   * Not yet -- maybe in a future story
 * What happens if the user doesn't exist/enters bad credentials?
@@ -63,7 +63,7 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
   * User will be directed to a signup form via `/sign-up` route
   * The form will use a method of `POST` with an action of `/sign-up`
 * Where should the user be redirected after signup?
-  * Personal profile page `/users/:id(\\d+)` that will include personal “Forests”
+  * [Personal profile page](https://github.com/zduvall/GoodTrees/wiki/User-Stories#view-user-page) `/users/:id(\\d+)` that will include personal “Forests”
 * Will we allow OAuth authentication via a third party?
   * Stretch Goal - yes but will be using sessions object in MVP
 * What happens if the user with the username or email already exists?
