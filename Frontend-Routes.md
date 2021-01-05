@@ -1,7 +1,7 @@
 User-facing routes
-* [`/login`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#login)
-* [`/logout`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#logout)
-* [`/signup`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#signup)
+* [`/users/login`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#login)
+* [`/users//logout`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#logout)
+* [`/users//signup`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#signup)
 * [`/trees/:id`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#treesid)
 * [`/users/:id`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#usersid)
 * [`/reviews`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#reviews)
