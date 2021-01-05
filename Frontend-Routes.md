@@ -2,8 +2,8 @@ User-facing routes
 * [`/users/login`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#login)
 * [`/users/logout`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#logout)
 * [`/users/signup`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#signup)
-* [`/trees/:id`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#treesid)
 * [`/users/:id`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#usersid)
+* [`/trees/:id`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#treesid)
 * [`/reviews`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#reviews)
 * [Corresponding `.pug` files](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#pug-files)
 
@@ -27,6 +27,19 @@ Sign Up page
 * GET `/users/sign-up` -- _show form to create user_
 * POST `/users/sign-up` -- _create user and login user_
 
+## `/users/:id`
+Authentication required to access
+
+Navigation bar, forest with list of trees
+
+**Routes Used**
+* GET `/users` -- _list all users without details (just userName and climber score), default ordered by PK_
+* GET `/users/:id` -- _show user page with their climber score and forest (all trees marked as "climbed" or "want to climb")_
+
+See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on toggling between "climbed" and "want to climb"
+
+**Stretch Route**
+* GET `/users/:id/reviews` -- _show all reviews a user has written_
 
 ## `/trees/:id`
 Authentication required to access
@@ -44,20 +57,6 @@ Navigation bar, list trees, details for specified tree, review tree, mark tree (
 * GET `/trees/:id/edit` -- _show form to edit tree_
 
 See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on marking trees as "climbed" or "want to climb"
-
-## `/users/:id`
-Authentication required to access
-
-Navigation bar, forest with list of trees
-
-**Routes Used**
-* GET `/users` -- _list all users without details (just userName and climber score), default ordered by PK_
-* GET `/users/:id` -- _show user page with their climber score and forest (all trees marked as "climbed" or "want to climb")_
-
-See [API Documentation](https://github.com/zduvall/GoodTrees/wiki/API-Documentation) for details on toggling between "climbed" and "want to climb"
-
-**Stretch Route**
-* GET `/users/:id/reviews` -- _show all reviews a user has written_
 
 ## `/reviews`
 Authentication required to access
