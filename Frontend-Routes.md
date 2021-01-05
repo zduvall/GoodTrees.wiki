@@ -7,25 +7,25 @@ User-facing routes
 * [`/reviews`](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#reviews)
 * [Corresponding `.pug` files](https://github.com/zduvall/GoodTrees/wiki/Frontend-Routes#pug-files)
 
-## `/login`
+## `/users/login`
 Login Page
 
 **Routes Used**
-* GET `/login` -- _show form to login_
-* POST `/login` -- _login user_
+* GET `/users/login` -- _show form to login_
+* POST `/users/login` -- _login user_
 
-## `/logout`
+## `/users/logout`
 Logout button in navbar, authentication required to access
 
 **Route Used**
-* GET `/logout` -- _logout user_
+* GET `/users/logout` -- _logout user_
 
-## `/signup`
+## `/users/signup`
 Sign Up page
 
 **Routes Used**
-* GET `/signup` -- _show form to create user_
-* POST `/signup` -- _create user and login user_
+* GET `/users/sign-up` -- _show form to create user_
+* POST `/users/sign-up` -- _create user and login user_
 
 
 ## `/trees/:id`
