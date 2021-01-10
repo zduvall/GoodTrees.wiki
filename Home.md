@@ -1,6 +1,6 @@
-# **Welcome to the GoodTrees wiki!**
+# **Welcome to the [GoodTrees](http://goodtrees.herokuapp.com/) wiki!**
 
-GoodTrees, a [GoodReads](https://www.goodreads.com/) clone, is an application that allows users to publicly share and review trees and keep track of which ones they have climbed and want to climb. 
+[GoodTrees](http://goodtrees.herokuapp.com/), a [GoodReads](https://www.goodreads.com/) clone, is an application that allows users to publicly share and review trees and keep track of which ones they have climbed and want to climb. 
 
 The project was made by Andre Grant, Gabriel Gutierrez, Tommy Chen, and Zachary Duvall
 
