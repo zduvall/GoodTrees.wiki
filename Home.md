@@ -1,6 +1,6 @@
 # **Welcome to the GoodTrees wiki!**
 
-This example will be based off of [GoodReads](https://www.goodreads.com/).
+This website is based off of [GoodReads](https://www.goodreads.com/).
 
 GoodTrees, a GoodReads clone, is an application that allows users to publicly share and review trees and keep track of which ones they have climbed and want to climb. 
 
