@@ -141,7 +141,7 @@ As a **logged in user** I want to **view a list of trees** so that **I can find 
 
 ## _View Specific Tree_
 
-As a **logged in user** I want to **view a list of trees** so that **I can find new trees that might interest me.**
+As a **logged in user** I want to **view specific trees** so that **I can see details, see or add reviews, and mark it as climbed or want to climb.**
 
 ### Questions
 * What information will be available on the detailed tree view?
