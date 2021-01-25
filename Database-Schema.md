@@ -1,6 +1,6 @@
 Schema for PostgresQL using Sequelize ORM
 
-![Toilet Surfing Database Schema](https://drive.google.com/uc?export=view&id=1gTHUZdVfXqeJ7hyVz2I6cH_mZJh1KcMS)
+![GoodTrees Database Schema](https://drive.google.com/uc?export=view&id=1SlWtorWiOp1sRbkki3jiWvlKSF3F048w)
 
 ## Users
 
